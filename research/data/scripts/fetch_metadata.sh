@@ -15,4 +15,7 @@ for proj in TCGA-GBM TCGA-LGG; do
     --data-urlencode "expand=demographic,diagnoses,exposures" --data-urlencode "format=TSV" --data-urlencode "size=2000" \
     -o "gdc_clinical_$proj.tsv"
 done
+for f in participants.tsv participants.json README.txt dataset_description.json; do
+  curl -fsSL "https://s3.amazonaws.com/openneuro.org/ds007045/$f" -o "ds007045_$f"
+done
 python3 ../scripts/build_hospital_map.py
