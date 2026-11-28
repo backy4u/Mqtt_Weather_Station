@@ -4,7 +4,8 @@
 # Aspera's FASP protocol uses UDP (port 33001). It does NOT work behind an
 # HTTPS-only proxy (such as the Claude cloud session), so run this on a machine
 # with normal internet: a university server, a workstation, or a Kaggle notebook
-# with Internet enabled (Kaggle UDP support is untested).
+# with Internet enabled. Tested on Kaggle 2026-11-28: the BraTS-Africa package
+# (730 files, 1.7 GB) downloaded completely in 262 s.
 #
 # Requirements: ruby >= 3.1 (apt-get install -y ruby-full), then:
 #   gem install aspera-cli
