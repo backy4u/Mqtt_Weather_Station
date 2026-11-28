@@ -164,7 +164,7 @@ class Sim:
         opt = torch.optim.AdamW(params, lr=lr, weight_decay=self.cfg["wd"])
         scaler = torch.amp.GradScaler("cuda", enabled=self.dev.type == "cuda")
         ds = PatchDataset(cases, self.cfg["patch"], steps * self.cfg["batch"], seed=seed)
-        dl = torch.utils.data.DataLoader(ds, batch_size=self.cfg["batch"], num_workers=os.cpu_count())
+        dl = torch.utils.data.DataLoader(ds, batch_size=self.cfg["batch"], num_workers=int(os.environ.get("FEDGLIO_NW", os.cpu_count())))
         model.train(); losses = []; feats = []
         named = dict(model.named_parameters())
         for x, y in dl:

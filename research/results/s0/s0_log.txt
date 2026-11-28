@@ -1,0 +1,19 @@
+env {'torch': '2.11.0+cu130', 'cuda': True, 'gpus': ['Tesla T4', 'Tesla T4'], 'cpus': 4}
+BraTS 2021 extracted in 64s
+ds007045: 1816 files verified, 9.4 GB downloaded in 70s
+BraTS-Africa input: /kaggle/input/datasets/evgeniynn/brats-africa/BraTS-Africa
+cases found {'brats21': 1251, 'ds007045': 363, 'africa': 146}
+  preprocessed 200/1760 (116s)
+  preprocessed 400/1760 (231s)
+  preprocessed 600/1760 (351s)
+  preprocessed 800/1760 (462s)
+  preprocessed 1000/1760 (568s)
+  preprocessed 1200/1760 (696s)
+  preprocessed 1400/1760 (824s)
+  preprocessed 1600/1760 (948s)
+cache: 1760 cases in 1364s
+checks {'n_brats21': True, 'n_ds007045': True, 'n_africa': True, 'hospital_counts': True, 'every_hospital_has_test': True, 'labels': True}
+per hospital {'H02': {'train': 268, 'val': 57, 'test': 57}, 'H09': {'train': 102, 'val': 21, 'test': 21}, 'H07': {'train': 21, 'val': 6, 'test': 6}, 'H06': {'train': 22, 'val': 6, 'test': 6}, 'H08': {'train': 18, 'val': 6, 'test': 6}, 'H01': {'train': 355, 'val': 78, 'test': 78}, 'H03': {'train': 35, 'val': 6, 'test': 6}, 'H05': {'train': 23, 'val': 6, 'test': 6}, 'H04': {'train': 23, 'val': 6, 'test': 6}, 'H17': {'train': 2, 'val': 0, 'test': 1}, 'H10': {'train': 117, 'val': 27, 'test': 27}, 'H15': {'train': 7, 'val': 0, 'test': 1}, 'H14': {'train': 7, 'val': 2, 'test': 2}, 'H11': {'train': 76, 'val': 17, 'test': 17}, 'H16': {'train': 6, 'val': 0, 'test': 1}, 'H12': {'train': 27, 'val': 6, 'test': 6}, 'H13': {'train': 8, 'val': 3, 'test': 3}, 'UNSEEN': {'train': 0, 'val': 0, 'test': 146}}
+patch 96: {"steps_per_s": 3.082, "loader_s_per_batch": 0.166, "peak_gpu_gb": 2.32, "loss_first": 1.849, "loss_last": 1.236, "inference": [{"case": "BA2", "tta": false, "seconds": 1.1, "metrics": {"ET": [0.2506019681742044, 84.01368931645698], "TC": [0.13905335979255623, 96.64884893261792], "WT": [0.2789568742185138, 87.12060605849801]}}, {"case": "BA2", "tta": true, "seconds": 6.6, "metrics": {"ET": [0.2574993508534569, 83.19855767980596], "TC": [0.24023707753757556, 88.6904729945669], "WT": [0.33411789957389515, 81.89627586160435]}}, {"case": "BraTS2021_00003", "tta": false, "seconds": 0.7, "metrics": {"ET": [0.5774292204413649, 74.52516353554684], "TC": [0.3096783974832755, 76.61592523751182], "WT": [0.4301212421688376, 72.15261603018979]}}, {"case": "BraTS2021_00003", "tta": true, "seconds": 4.5, "metrics": {"ET": [0.6111370332351255, 73.6549387197577], "TC": [0.47347422158855723, 77.3692445355388], "WT": [0.47969782344354955, 69.86415389883427]}}]}
+patch 128: {"steps_per_s": 1.25, "loader_s_per_batch": 0.276, "peak_gpu_gb": 5.18, "loss_first": 1.863, "loss_last": 1.256, "inference": [{"case": "BA2", "tta": false, "seconds": 1.0, "metrics": {"ET": [0.363380223331745, 51.468436929831086], "TC": [0.2080003043025528, 101.25709851659784], "WT": [0.43691432661217533, 81.45704385095083]}}, {"case": "BA2", "tta": true, "seconds": 7.6, "metrics": {"ET": [0.34865286591074585, 51.00686142635373], "TC": [0.5284929849737308, 92.79655132219703], "WT": [0.5385409362024, 74.3370701601832]}}, {"case": "BraTS2021_00003", "tta": false, "seconds": 1.1, "metrics": {"ET": [0.6855943370208072, 68.47627326307996], "TC": [0.2721936628186628, 75.92759709091287], "WT": [0.5452227300366803, 68.42514157822401]}}, {"case": "BraTS2021_00003", "tta": true, "seconds": 7.6, "metrics": {"ET": [0.743025786453868, 61.690355378888476], "TC": [0.4306868189117297, 74.63243262818116], "WT": [0.5891927299510682, 65.39877674696982]}}]}
+S0 done {"patch96": {"hours_per_fed_run_1gpu": 5.4}, "patch128": {"hours_per_fed_run_1gpu": 13.3}}

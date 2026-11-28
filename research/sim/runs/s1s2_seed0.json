@@ -1,0 +1,2 @@
+[{"name": "s1_centralized_seed0", "cfg": {"method": "centralized", "seed": 0, "time_budget_h": 10.0}},
+ {"name": "s2_local_seed0", "cfg": {"method": "local", "seed": 0, "time_budget_h": 10.0}}]

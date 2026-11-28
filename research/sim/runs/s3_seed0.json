@@ -1,0 +1,2 @@
+[{"name": "s3_fedavg_real_seed0", "cfg": {"method": "fedavg", "split": "real", "seed": 0, "time_budget_h": 10.0}},
+ {"name": "s3_fedavg_iid_seed0", "cfg": {"method": "fedavg", "split": "iid", "seed": 0, "time_budget_h": 10.0}}]
