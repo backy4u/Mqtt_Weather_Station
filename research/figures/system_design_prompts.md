@@ -71,8 +71,8 @@ measured explanations" with five zones.
 Zone 1 "Cohorts as clients (MGMT methylated / unmethylated)":
 - OpenNeuro ds007045: Bologna 86/85, Karlsruhe 45/65, Novosibirsk 17/22,
   pooled small hospitals 18/25 - "MRI + age, sex".
-- UCSF-PDGM: 302/114 - "MRI + age, sex".
-- UPenn-GBM: 121/170 - "MRI + age, sex".
+- UCSF-PDGM: 297/113 patients (302/114 scans) - "MRI + age, sex".
+- UPenn-GBM: 111/151 patients (121/170 scans) - "MRI + age, sex".
 - BraTS 2021 Task 2 hospitals - "MRI only (no clinical data)".
 - Note: "leave-one-cohort-out external test: train on 3, test on the 4th".
 

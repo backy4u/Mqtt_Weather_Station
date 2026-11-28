@@ -1,0 +1,1337 @@
+{
+ "arxiv|2105.05874": {
+  "title": "The Federated Tumor Segmentation (FeTS) Challenge",
+  "year": 2021,
+  "first": "Pati"
+ },
+ "arxiv|2512.06206": {
+  "title": "The MICCAI Federated Tumor Segmentation (FeTS) Challenge 2024: Efficient and Robust Aggregation Methods for Federated Learning",
+  "year": 2025,
+  "first": "Linardos"
+ },
+ "arxiv|2601.15042": {
+  "title": "Federated Transformer-GNN for Privacy-Preserving Brain Tumor Localization with Modality-Level Explainability",
+  "year": 2026,
+  "first": "Protani"
+ },
+ "arxiv|2602.04416": {
+  "title": "Med-MMFL: A Multimodal Federated Learning Benchmark in Healthcare",
+  "year": 2026,
+  "first": "Chhetri"
+ },
+ "arxiv|1602.05629": {
+  "title": "Communication-Efficient Learning of Deep Networks from Decentralized Data",
+  "year": 2016,
+  "first": "McMahan"
+ },
+ "arxiv|1812.06127": {
+  "title": "Federated Optimization in Heterogeneous Networks",
+  "year": 2018,
+  "first": "Li"
+ },
+ "arxiv|1910.06378": {
+  "title": "SCAFFOLD: Stochastic Controlled Averaging for Federated Learning",
+  "year": 2019,
+  "first": "Karimireddy"
+ },
+ "arxiv|2102.07623": {
+  "title": "FedBN: Federated Learning on Non-IID Features via Local Batch Normalization",
+  "year": 2021,
+  "first": "Li"
+ },
+ "arxiv|2012.04221": {
+  "title": "Ditto: Fair and Robust Federated Learning Through Personalization",
+  "year": 2020,
+  "first": "Li"
+ },
+ "arxiv|2102.07078": {
+  "title": "Exploiting Shared Representations for Personalized Federated Learning",
+  "year": 2021,
+  "first": "Collins"
+ },
+ "arxiv|2103.06030": {
+  "title": "FedDG: Federated Domain Generalization on Medical Image Segmentation via Episodic Learning in Continuous Frequency Space",
+  "year": 2021,
+  "first": "Liu"
+ },
+ "arxiv|2112.10775": {
+  "title": "HarmoFL: Harmonizing Local and Global Drifts in Federated Learning on Heterogeneous Medical Images",
+  "year": 2021,
+  "first": "Jiang"
+ },
+ "arxiv|2207.04655": {
+  "title": "Personalizing Federated Medical Image Segmentation via Local Calibration",
+  "year": 2022,
+  "first": "Wang"
+ },
+ "arxiv|1606.06650": {
+  "title": "3D U-Net: Learning Dense Volumetric Segmentation from Sparse Annotation",
+  "year": 2016,
+  "first": "\u00c7i\u00e7ek"
+ },
+ "arxiv|2112.04653": {
+  "title": "Extending nn-UNet for brain tumor segmentation",
+  "year": 2021,
+  "first": "Luu"
+ },
+ "arxiv|1810.11654": {
+  "title": "3D MRI brain tumor segmentation using autoencoder regularization",
+  "year": 2018,
+  "first": "Myronenko"
+ },
+ "arxiv|2201.01266": {
+  "title": "Swin UNETR: Swin Transformers for Semantic Segmentation of Brain Tumors in MRI Images",
+  "year": 2022,
+  "first": "Hatamizadeh"
+ },
+ "arxiv|2106.09685": {
+  "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+  "year": 2021,
+  "first": "Hu"
+ },
+ "arxiv|2107.02314": {
+  "title": "The RSNA-ASNR-MICCAI BraTS 2021 Benchmark on Brain Tumor Segmentation and Radiogenomic Classification",
+  "year": 2021,
+  "first": "Baid"
+ },
+ "doi|10.1038/s41598-020-69250-1": {
+  "title": "Federated learning in medicine: facilitating multi-institutional collaborations without sharing patient data",
+  "year": 2020,
+  "first": "Sheller",
+  "journal": "Scientific Reports",
+  "vol": "10",
+  "page": "12598"
+ },
+ "doi|10.1038/s41467-022-33407-5": {
+  "title": "Federated learning enables big data for rare cancer boundary detection",
+  "year": 2022,
+  "first": "Pati",
+  "journal": "Nature Communications",
+  "vol": "13",
+  "page": "7346"
+ },
+ "doi|10.1038/s41598-025-05297-2": {
+  "title": "A highly generalized federated learning algorithm for brain tumor segmentation",
+  "year": 2025,
+  "first": "Wen",
+  "journal": "Scientific Reports",
+  "vol": "15",
+  "page": "21053"
+ },
+ "doi|10.1109/TMI.2014.2377694": {
+  "title": "The Multimodal Brain Tumor Image Segmentation Benchmark (BRATS)",
+  "year": 2015,
+  "first": "Menze",
+  "journal": "IEEE Transactions on Medical Imaging",
+  "vol": "34",
+  "page": "1993-2024"
+ },
+ "doi|10.1038/sdata.2017.117": {
+  "title": "Advancing The Cancer Genome Atlas glioma MRI collections with expert segmentation labels and radiomic features",
+  "year": 2017,
+  "first": "Bakas",
+  "journal": "Scientific Data",
+  "vol": "4",
+  "page": "170117"
+ },
+ "doi|10.1038/s41592-020-01008-z": {
+  "title": "nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation",
+  "year": 2020,
+  "first": "Isensee",
+  "journal": "Nature Methods",
+  "vol": "18",
+  "page": "203-211"
+ },
+ "doi|10.1038/s41597-026-07953-2": {
+  "title": "Glioblastoma MRI Dataset with Standardized Preprocessing, Expert-Validated Segmentation, and MGMT Profiling",
+  "year": 2026,
+  "first": "Filimonova",
+  "journal": "Scientific Data",
+  "vol": "13",
+  "page": "1213"
+ },
+ "doi|10.1148/ryai.240528": {
+  "title": "The BraTS-Africa Dataset: Expanding the Brain Tumor Segmentation Data                     to Capture African Populations",
+  "year": 2025,
+  "first": "Adewole",
+  "journal": "Radiology: Artificial Intelligence",
+  "vol": "7",
+  "page": "e240528"
+ },
+ "doi|10.3389/fradi.2026.1976540": {
+  "title": "Federated learning in cancer imaging: a comprehensive review and future outlook",
+  "year": 2026,
+  "first": "Shi",
+  "journal": "Frontiers in Radiology",
+  "vol": "6",
+  "page": "1976540"
+ },
+ "doi|10.3389/frai.2026.1959004": {
+  "title": "A paradigm shift toward explainable and federated intelligence for brain tumor MRI analysis",
+  "year": 2026,
+  "first": "Uthra",
+  "journal": "Frontiers in Artificial Intelligence",
+  "vol": "9",
+  "page": "1959004"
+ },
+ "doi|10.1038/s41746-020-00323-1": {
+  "title": "The future of digital health with federated learning",
+  "year": 2020,
+  "first": "Rieke",
+  "journal": "npj Digital Medicine",
+  "vol": "3",
+  "page": "119"
+ },
+ "arxiv|2007.14390": {
+  "title": "Flower: A Friendly Federated Learning Research Framework",
+  "year": 2020,
+  "first": "Beutel"
+ },
+ "arxiv|2211.02701": {
+  "title": "MONAI: An open-source framework for deep learning in healthcare",
+  "year": 2022,
+  "first": "Cardoso"
+ },
+ "doi|10.1038/s41467-025-60466-1": {
+  "title": "Towards fair decentralized benchmarking of healthcare AI algorithms with the Federated Tumor Segmentation (FeTS) challenge",
+  "year": 2025,
+  "first": "Zenk",
+  "journal": "Nature Communications",
+  "vol": "16",
+  "page": "6274"
+ },
+ "doi|10.1038/s41467-024-51172-5": {
+  "title": "An international study presenting a federated learning AI platform for pediatric brain tumors",
+  "year": 2024,
+  "first": "Lee",
+  "journal": "Nature Communications",
+  "vol": "15",
+  "page": "7615"
+ },
+ "doi|10.1016/j.media.2024.103270": {
+  "title": "Federated brain tumor segmentation: An extensive benchmark",
+  "year": 2024,
+  "first": "Manthe",
+  "journal": "Medical Image Analysis",
+  "vol": "97",
+  "page": "103270"
+ },
+ "doi|10.1148/ryai.220082": {
+  "title": "Influence of Data Distribution on Federated Learning Performance in                     Tumor Segmentation",
+  "year": 2023,
+  "first": "Luo",
+  "journal": "Radiology: Artificial Intelligence",
+  "vol": "5",
+  "page": "e220082"
+ },
+ "doi|10.3390/diagnostics14242891": {
+  "title": "Federated Learning with Privacy Preserving for Multi- Institutional Three-Dimensional Brain Tumor Segmentation",
+  "year": 2024,
+  "first": "Yahiaoui",
+  "journal": "Diagnostics",
+  "vol": "14",
+  "page": "2891"
+ },
+ "doi|10.1002/jmri.28950": {
+  "title": "Federated Learning: A Cross\u2010Institutional Feasibility Study of Deep Learning Based Intracranial Tumor Delineation Framework for Stereotactic Radiosurgery",
+  "year": 2023,
+  "first": "Lee",
+  "journal": "Journal of Magnetic Resonance Imaging",
+  "vol": "59",
+  "page": "1967-1975"
+ },
+ "doi|10.1016/j.compbiomed.2024.108646": {
+  "title": "Privacy-preserving blockchain-based federated learning for brain tumor segmentation",
+  "year": 2024,
+  "first": "Kumar",
+  "journal": "Computers in Biology and Medicine",
+  "vol": "177",
+  "page": "108646"
+ },
+ "doi|10.3389/fneur.2025.1620469": {
+  "title": "Federated learning for lesion segmentation in multiple sclerosis: a real-world multi-center feasibility study",
+  "year": 2025,
+  "first": "Hindawi",
+  "journal": "Frontiers in Neurology",
+  "vol": "16",
+  "page": "1620469"
+ },
+ "doi|10.1148/ryai.240097": {
+  "title": "Deep Anatomical Federated Network (Dafne): An Open Client-Server Framework for Continuous, Collaborative Improvement of Deep Learning\u2013based Medical Image Segmentation",
+  "year": 2025,
+  "first": "Santini",
+  "journal": "Radiology: Artificial Intelligence",
+  "vol": "7",
+  "page": "e240097"
+ },
+ "doi|10.1038/s41597-024-03971-0": {
+  "title": "A multicenter bladder cancer MRI dataset and baseline evaluation of federated learning in clinical application",
+  "year": 2024,
+  "first": "Cao",
+  "journal": "Scientific Data",
+  "vol": "11",
+  "page": "1147"
+ },
+ "doi|10.1109/TMI.2023.3299206": {
+  "title": "FedDP: Dual Personalization in Federated Medical Image Segmentation",
+  "year": 2024,
+  "first": "Wang",
+  "journal": "IEEE Transactions on Medical Imaging",
+  "vol": "43",
+  "page": "297-308"
+ },
+ "doi|10.1109/TMI.2023.3263072": {
+  "title": "IOP-FL: Inside-Outside Personalization for Federated Medical Image Segmentation",
+  "year": 2023,
+  "first": "Jiang",
+  "journal": "IEEE Transactions on Medical Imaging",
+  "vol": "42",
+  "page": "2106-2117"
+ },
+ "doi|10.1016/j.media.2023.102993": {
+  "title": "FedFTN: Personalized federated learning with deep feature transformation network for multi-institutional low-count PET denoising",
+  "year": 2023,
+  "first": "Zhou",
+  "journal": "Medical Image Analysis",
+  "vol": "90",
+  "page": "102993"
+ },
+ "doi|10.1016/j.media.2024.103121": {
+  "title": "One model to unite them all: Personalized federated learning of multi-contrast MRI synthesis",
+  "year": 2024,
+  "first": "Dalmaz",
+  "journal": "Medical Image Analysis",
+  "vol": "94",
+  "page": "103121"
+ },
+ "doi|10.1109/TMI.2022.3233574": {
+  "title": "Label-Efficient Self-Supervised Federated Learning for Tackling Data Heterogeneity in Medical Imaging",
+  "year": 2023,
+  "first": "Yan",
+  "journal": "IEEE Transactions on Medical Imaging",
+  "vol": "42",
+  "page": "1932-1943"
+ },
+ "doi|10.1109/TNNLS.2022.3223144": {
+  "title": "Gradient Matching Federated Domain Adaptation for Brain Image Classification",
+  "year": 2024,
+  "first": "Zeng",
+  "journal": "IEEE Transactions on Neural Networks and Learning Systems",
+  "vol": "35",
+  "page": "7405-7419"
+ },
+ "doi|10.1016/j.artmed.2024.102936": {
+  "title": "Tackling heterogeneity in medical federated learning via aligning vision transformers",
+  "year": 2024,
+  "first": "Darzi",
+  "journal": "Artificial Intelligence in Medicine",
+  "vol": "155",
+  "page": "102936"
+ },
+ "doi|10.1371/journal.pone.0302539": {
+  "title": "Investigating the impact of data heterogeneity on the performance of federated learning algorithm using medical imaging",
+  "year": 2024,
+  "first": "Babar",
+  "journal": "PLOS ONE",
+  "vol": "19",
+  "page": "e0302539"
+ },
+ "doi|10.1109/JBHI.2022.3185956": {
+  "title": "SplitAVG: A Heterogeneity-Aware Federated Deep Learning Method for Medical Imaging",
+  "year": 2022,
+  "first": "Zhang",
+  "journal": "IEEE Journal of Biomedical and Health Informatics",
+  "vol": "26",
+  "page": "4635-4644"
+ },
+ "doi|10.1016/j.media.2021.102298": {
+  "title": "Federated learning for computational pathology on gigapixel whole slide images",
+  "year": 2022,
+  "first": "Lu",
+  "journal": "Medical Image Analysis",
+  "vol": "76",
+  "page": "102298"
+ },
+ "doi|10.1038/s41598-022-07186-4": {
+  "title": "Federated learning for multi-center imaging diagnostics: a simulation study in cardiovascular disease",
+  "year": 2022,
+  "first": "Linardos",
+  "journal": "Scientific Reports",
+  "vol": "12",
+  "page": "3551"
+ },
+ "doi|10.1038/s41746-021-00431-6": {
+  "title": "Federated deep learning for detecting COVID-19 lung abnormalities in CT: a privacy-preserving multinational validation study",
+  "year": 2021,
+  "first": "Dou",
+  "journal": "npj Digital Medicine",
+  "vol": "4",
+  "page": "60"
+ },
+ "doi|10.1016/j.media.2021.101992": {
+  "title": "Federated semi-supervised learning for COVID region segmentation in chest CT using multi-national data from China, Italy, Japan",
+  "year": 2021,
+  "first": "Yang",
+  "journal": "Medical Image Analysis",
+  "vol": "70",
+  "page": "101992"
+ },
+ "doi|10.1109/TMI.2022.3142321": {
+  "title": "A Fully Automated Multimodal MRI-Based Multi-Task Learning for Glioma Segmentation and IDH Genotyping",
+  "year": 2022,
+  "first": "Cheng",
+  "journal": "IEEE Transactions on Medical Imaging",
+  "vol": "41",
+  "page": "1520-1532"
+ },
+ "doi|10.3390/brainsci12060797": {
+  "title": "SwinBTS: A Method for 3D Multimodal Brain Tumor Segmentation Using Swin Transformer",
+  "year": 2022,
+  "first": "Jiang",
+  "journal": "Brain Sciences",
+  "vol": "12",
+  "page": "797"
+ },
+ "doi|10.1016/j.compbiomed.2022.106405": {
+  "title": "Brain tumor segmentation of MRI images: A comprehensive review on the application of artificial intelligence tools",
+  "year": 2023,
+  "first": "Ranjbarzadeh",
+  "journal": "Computers in Biology and Medicine",
+  "vol": "152",
+  "page": "106405"
+ },
+ "doi|10.1016/j.compbiomed.2022.105273": {
+  "title": "An artificial intelligence framework and its bias for brain tumor segmentation: A narrative review",
+  "year": 2022,
+  "first": "Das",
+  "journal": "Computers in Biology and Medicine",
+  "vol": "143",
+  "page": "105273"
+ },
+ "doi|10.1038/s41597-024-03073-x": {
+  "title": "Brain tumor segmentation using synthetic MR images - A comparison of GANs and diffusion models",
+  "year": 2024,
+  "first": "Usman Akbar",
+  "journal": "Scientific Data",
+  "vol": "11",
+  "page": "259"
+ },
+ "doi|10.1016/j.compmedimag.2023.102313": {
+  "title": "A review on brain tumor segmentation based on deep learning methods with federated learning techniques",
+  "year": 2023,
+  "first": "Ahamed",
+  "journal": "Computerized Medical Imaging and Graphics",
+  "vol": "110",
+  "page": "102313"
+ },
+ "doi|10.1016/j.patcog.2024.110424": {
+  "title": "Federated learning for medical image analysis: A survey",
+  "year": 2024,
+  "first": "Guan",
+  "journal": "Pattern Recognition",
+  "vol": "151",
+  "page": "110424"
+ },
+ "doi|10.1016/j.cmpb.2025.108768": {
+  "title": "Federated Learning in radiomics: A comprehensive meta-survey on medical image analysis",
+  "year": 2025,
+  "first": "Raza",
+  "journal": "Computer Methods and Programs in Biomedicine",
+  "vol": "267",
+  "page": "108768"
+ },
+ "doi|10.1371/journal.pdig.0000033": {
+  "title": "A systematic review of federated learning applications for biomedical data",
+  "year": 2022,
+  "first": "Crowson",
+  "journal": "PLOS Digital Health",
+  "vol": "1",
+  "page": "e0000033"
+ },
+ "doi|10.1038/s41746-025-01836-3": {
+  "title": "A scoping review of the governance of federated learning in healthcare",
+  "year": 2025,
+  "first": "Eden",
+  "journal": "npj Digital Medicine",
+  "vol": "8",
+  "page": "427"
+ },
+ "doi|10.22937/IJCSNS.2025.25.7.4": {
+  "error": "ERR HTTP Error 404: Not Found"
+ },
+ "doi|10.3389/frhs.2026.1927175": {
+  "title": "A machine learning framework for predicting healthcare insurance claim denials",
+  "year": 2026,
+  "first": "Jadoon",
+  "journal": "Frontiers in Health Services",
+  "vol": "6",
+  "page": "1927175"
+ },
+ "doi|10.18112/openneuro.ds007045.v2.0.1": {
+  "skip": "DataCite (checked at TCIA/OpenNeuro)"
+ },
+ "doi|10.7937/v8h6-8x67": {
+  "skip": "DataCite (checked at TCIA/OpenNeuro)"
+ },
+ "arxiv|2304.00774": {
+  "title": "MGMT promoter methylation status prediction using MRI scans? An extensive experimental evaluation of deep learning models",
+  "year": 2023,
+  "first": "Saeed"
+ },
+ "arxiv|2401.03609": {
+  "title": "Multi-Modal Federated Learning for Cancer Staging over Non-IID Datasets with Unbalanced Modalities",
+  "year": 2024,
+  "first": "Borazjani"
+ },
+ "arxiv|2106.11959": {
+  "title": "Revisiting Deep Learning Models for Tabular Data",
+  "year": 2021,
+  "first": "Gorishniy"
+ },
+ "arxiv|1610.02391": {
+  "title": "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization",
+  "year": 2016,
+  "first": "Selvaraju"
+ },
+ "arxiv|1710.11063": {
+  "title": "Grad-CAM++: Improved Visual Explanations for Deep Convolutional Networks",
+  "year": 2017,
+  "first": "Chattopadhyay"
+ },
+ "arxiv|1703.01365": {
+  "title": "Axiomatic Attribution for Deep Networks",
+  "year": 2017,
+  "first": "Sundararajan"
+ },
+ "arxiv|1705.07874": {
+  "title": "A Unified Approach to Interpreting Model Predictions",
+  "year": 2017,
+  "first": "Lundberg"
+ },
+ "arxiv|1806.07421": {
+  "title": "RISE: Randomized Input Sampling for Explanation of Black-box Models",
+  "year": 2018,
+  "first": "Petsiuk"
+ },
+ "arxiv|1608.00507": {
+  "title": "Top-down Neural Attention by Excitation Backprop",
+  "year": 2016,
+  "first": "Zhang"
+ },
+ "arxiv|1810.03292": {
+  "title": "Sanity Checks for Saliency Maps",
+  "year": 2018,
+  "first": "Adebayo"
+ },
+ "arxiv|2202.06861": {
+  "title": "Quantus: An Explainable AI Toolkit for Responsible Evaluation of Neural Network Explanations and Beyond",
+  "year": 2022,
+  "first": "Hedstr\u00f6m"
+ },
+ "doi|10.1056/NEJMoa043331": {
+  "title": "<i>MGMT</i>\n                    Gene Silencing and Benefit from Temozolomide in Glioblastoma",
+  "year": 2005,
+  "first": "Hegi",
+  "journal": "New England Journal of Medicine",
+  "vol": "352",
+  "page": "997-1003"
+ },
+ "doi|10.1016/j.media.2023.102989": {
+  "title": "MGMT promoter methylation status prediction using MRI scans? An extensive experimental evaluation of deep learning models",
+  "year": 2023,
+  "first": "Saeed",
+  "journal": "Medical Image Analysis",
+  "vol": "90",
+  "page": "102989"
+ },
+ "doi|10.3389/fradi.2025.1648145": {
+  "title": "Federated radiomics analysis of preoperative MRI across institutions: toward integrated glioma segmentation and molecular subtyping",
+  "year": 2025,
+  "first": "Ren",
+  "journal": "Frontiers in Radiology",
+  "vol": "5",
+  "page": "1648145"
+ },
+ "doi|10.1038/s41746-020-00341-z": {
+  "title": "Fusion of medical imaging and electronic health records using deep learning: a systematic review and implementation guidelines",
+  "year": 2020,
+  "first": "Huang",
+  "journal": "npj Digital Medicine",
+  "vol": "3",
+  "page": "136"
+ },
+ "doi|10.3389/frai.2026.1787508": {
+  "title": "Artificial intelligence for early endometrial cancer diagnosis using multimodal clinical data: integrating deep learning, explainability, and data privacy",
+  "year": 2026,
+  "first": "Dash",
+  "journal": "Frontiers in Artificial Intelligence",
+  "vol": "9",
+  "page": "1787508"
+ },
+ "doi|10.3389/frai.2026.1767612": {
+  "title": "Explainable multi-modal deep learning for transparent cancer diagnosis: integrating radiology, clinical features, and decision visualization",
+  "year": 2026,
+  "first": "Dash",
+  "journal": "Frontiers in Artificial Intelligence",
+  "vol": "9",
+  "page": "1767612"
+ },
+ "doi|10.1038/s41598-025-34715-8": {
+  "title": "Explainable federated transformer framework for joint leukemia classification and stage prediction",
+  "year": 2026,
+  "first": "Parwez",
+  "journal": "Scientific Reports",
+  "vol": "16",
+  "page": "4493"
+ },
+ "doi|10.3389/frai.2026.1852196": {
+  "title": "FuzzyFed-CNN: secure and explainable multimodal federated learning for early Alzheimer\u2019s diagnosis",
+  "year": 2026,
+  "first": "Mohanraj",
+  "journal": "Frontiers in Artificial Intelligence",
+  "vol": "9",
+  "page": "1852196"
+ },
+ "doi|10.3389/fonc.2025.1535478": {
+  "title": "Explainable AI in medical imaging: an interpretable and collaborative federated learning model for brain tumor classification",
+  "year": 2025,
+  "first": "Mastoi",
+  "journal": "Frontiers in Oncology",
+  "vol": "15",
+  "page": "1535478"
+ },
+ "doi|10.1148/ryai.2021200267": {
+  "title": "Assessing the Trustworthiness of Saliency Maps for Localizing                     Abnormalities in Medical Imaging",
+  "year": 2021,
+  "first": "Arun",
+  "journal": "Radiology: Artificial Intelligence",
+  "vol": "3",
+  "page": "e200267"
+ },
+ "doi|10.1038/s41597-022-01560-7": {
+  "title": "The University of Pennsylvania glioblastoma (UPenn-GBM) cohort: advanced MRI, clinical, genomics, &amp; radiomics",
+  "year": 2022,
+  "first": "Bakas",
+  "journal": "Scientific Data",
+  "vol": "9",
+  "page": "453"
+ },
+ "doi|10.1148/ryai.220058": {
+  "title": "The University of California San Francisco Preoperative Diffuse                     Glioma MRI Dataset",
+  "year": 2022,
+  "first": "Calabrese",
+  "journal": "Radiology: Artificial Intelligence",
+  "vol": "4",
+  "page": "e220058"
+ },
+ "doi|10.3390/cancers14194827": {
+  "title": "Validation of MRI-Based Models to Predict MGMT Promoter Methylation in Gliomas: BraTS 2021 Radiogenomics Challenge",
+  "year": 2022,
+  "first": "Kim",
+  "journal": "Cancers",
+  "vol": "14",
+  "page": "4827"
+ },
+ "doi|10.1007/s00330-024-10594-x": {
+  "title": "Quality assessment of the MRI-radiomics studies for MGMT promoter methylation prediction in glioma: a systematic review and meta-analysis",
+  "year": 2024,
+  "first": "Doniselli",
+  "journal": "European Radiology",
+  "vol": "34",
+  "page": "5802-5815"
+ },
+ "doi|10.3390/diagnostics15030251": {
+  "title": "Virtual Biopsy for the Prediction of MGMT Promoter Methylation in Gliomas: A Comprehensive Review of Radiomics and Deep Learning Approaches Applied to MRI",
+  "year": 2025,
+  "first": "Leone",
+  "journal": "Diagnostics",
+  "vol": "15",
+  "page": "251"
+ },
+ "doi|10.3174/ajnr.A7029": {
+  "title": "MRI-Based Deep-Learning Method for Determining Glioma\n                    <i>MGMT</i>\n                    Promoter Methylation Status",
+  "year": 2021,
+  "first": "Yogananda",
+  "journal": "American Journal of Neuroradiology",
+  "vol": "42",
+  "page": "845-852"
+ },
+ "doi|10.1007/s10278-022-00757-x": {
+  "title": "A Comparison of Three Different Deep Learning-Based Models to Predict the MGMT Promoter Methylation Status in Glioblastoma Using Brain MRI",
+  "year": 2023,
+  "first": "Faghani",
+  "journal": "Journal of Digital Imaging",
+  "vol": "36",
+  "page": "837-846"
+ },
+ "doi|10.3390/cancers15082253": {
+  "title": "MRI-Based Deep Learning Tools for MGMT Promoter Methylation Detection: A Thorough Evaluation",
+  "year": 2023,
+  "first": "Robinet",
+  "journal": "Cancers",
+  "vol": "15",
+  "page": "2253"
+ },
+ "doi|10.1038/s41598-025-87803-0": {
+  "title": "Deep learning classification of MGMT status of glioblastomas using multiparametric MRI with a novel domain knowledge augmented mask fusion approach",
+  "year": 2025,
+  "first": "Koska",
+  "journal": "Scientific Reports",
+  "vol": "15",
+  "page": "3273"
+ },
+ "doi|10.3389/fonc.2025.1731258": {
+  "title": "Explainable, modality-adaptive radiomics for MGMT methylation prediction in high-grade glioma: a decision-curve analysis study",
+  "year": 2026,
+  "first": "Christodoulou",
+  "journal": "Frontiers in Oncology",
+  "vol": "15",
+  "page": "1731258"
+ },
+ "doi|10.1186/s40644-024-00817-1": {
+  "title": "Assessment of MGMT promoter methylation status in glioblastoma using deep learning features from multi-sequence MRI of intratumoral and peritumoral regions",
+  "year": 2024,
+  "first": "Yu",
+  "journal": "Cancer Imaging",
+  "vol": "24",
+  "page": "172"
+ },
+ "doi|10.1038/s41598-024-66653-2": {
+  "title": "Preoperative prediction of MGMT promoter methylation in glioblastoma based on multiregional and multi-sequence MRI radiomics analysis",
+  "year": 2024,
+  "first": "Li",
+  "journal": "Scientific Reports",
+  "vol": "14",
+  "page": "16031"
+ },
+ "doi|10.1038/s41598-022-17707-w": {
+  "title": "Improving MGMT methylation status prediction of glioblastoma through optimizing radiomics features using genetic algorithm-based machine learning approach",
+  "year": 2022,
+  "first": "Do",
+  "journal": "Scientific Reports",
+  "vol": "12",
+  "page": "13412"
+ },
+ "doi|10.1038/s41598-023-30309-4": {
+  "title": "Radiogenomic classification for MGMT promoter methylation status using multi-omics fused feature space for least invasive diagnosis through mpMRI scans",
+  "year": 2023,
+  "first": "Qureshi",
+  "journal": "Scientific Reports",
+  "vol": "13",
+  "page": "3291"
+ },
+ "doi|10.1038/s43856-023-00276-y": {
+  "title": "Multimodal deep learning to predict prognosis in adult and pediatric brain tumors",
+  "year": 2023,
+  "first": "Steyaert",
+  "journal": "Communications Medicine",
+  "vol": "3",
+  "page": "44"
+ },
+ "doi|10.1109/TMI.2023.3244038": {
+  "title": "Multi-Modal Learning for Predicting the Genotype of Glioma",
+  "year": 2023,
+  "first": "Wei",
+  "journal": "IEEE Transactions on Medical Imaging",
+  "vol": "42",
+  "page": "3167-3178"
+ },
+ "doi|10.1093/noajnl/vdae122": {
+  "title": "Comprehensive multimodal deep learning survival prediction enabled by a transformer architecture: A multicenter study in glioblastoma",
+  "year": 2024,
+  "first": "Gomaa",
+  "journal": "Neuro-Oncology Advances",
+  "vol": "6",
+  "page": "vdae122"
+ },
+ "doi|10.1016/j.compmedimag.2025.102628": {
+  "title": "AI-driven multi-modal framework for prognostic modeling in glioblastoma: Enhancing clinical decision support",
+  "year": 2025,
+  "first": "Zhao",
+  "journal": "Computerized Medical Imaging and Graphics",
+  "vol": "124",
+  "page": "102628"
+ },
+ "doi|10.1109/TMI.2024.3523378": {
+  "title": "Tackling Modality-Heterogeneous Client Drift Holistically for Heterogeneous Multimodal Federated Learning",
+  "year": 2025,
+  "first": "Song",
+  "journal": "IEEE Transactions on Medical Imaging",
+  "vol": "44",
+  "page": "1931-1941"
+ },
+ "doi|10.1109/EMBC58623.2025.11253605": {
+  "title": "ClusMFL: A Cluster-Enhanced Framework for Modality-Incomplete Multimodal Federated Learning in Brain Imaging Analysis",
+  "year": 2025,
+  "first": "Wang",
+  "journal": "2025 47th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)",
+  "vol": null,
+  "page": "1-7"
+ },
+ "doi|10.1109/TNNLS.2026.3658522": {
+  "title": "Incomplete Multimodal Federated Learning via Masking and Contrasting Prototypes",
+  "year": 2026,
+  "first": "Bao",
+  "journal": "IEEE Transactions on Neural Networks and Learning Systems",
+  "vol": "37",
+  "page": "4050-4062"
+ },
+ "doi|10.1016/j.neunet.2025.107345": {
+  "title": "Self-attention fusion and adaptive continual updating for multimodal federated learning with heterogeneous data",
+  "year": 2025,
+  "first": "Yin",
+  "journal": "Neural Networks",
+  "vol": "187",
+  "page": "107345"
+ },
+ "doi|10.3390/s23156986": {
+  "title": "Multimodal Federated Learning: A Survey",
+  "year": 2023,
+  "first": "Che",
+  "journal": "Sensors",
+  "vol": "23",
+  "page": "6986"
+ },
+ "doi|10.1007/s41666-025-00226-4": {
+  "title": "Multimodal Federated Learning in Healthcare: A Review",
+  "year": 2025,
+  "first": "Thrasher",
+  "journal": "Journal of Healthcare Informatics Research",
+  "vol": "10",
+  "page": "419-448"
+ },
+ "doi|10.1148/ryai.220221": {
+  "title": "Revisiting the Trustworthiness of Saliency Methods in Radiology AI",
+  "year": 2024,
+  "first": "Zhang",
+  "journal": "Radiology: Artificial Intelligence",
+  "vol": "6",
+  "page": "e220221"
+ },
+ "doi|10.1016/j.ejrad.2024.111356": {
+  "title": "Quantitative evaluation of Saliency-Based Explainable artificial intelligence (XAI) methods in Deep Learning-Based mammogram analysis",
+  "year": 2024,
+  "first": "Cerekci",
+  "journal": "European Journal of Radiology",
+  "vol": "173",
+  "page": "111356"
+ },
+ "doi|10.1371/journal.pone.0308758": {
+  "title": "Evaluating Explainable Artificial Intelligence (XAI) techniques in chest radiology imaging through a human-centered Lens",
+  "year": 2024,
+  "first": "E. Ihongbe",
+  "journal": "PLOS ONE",
+  "vol": "19",
+  "page": "e0308758"
+ },
+ "doi|10.1016/j.ejrad.2022.110592": {
+  "title": "A systematic review on the use of explainability in deep learning systems for computer aided diagnosis in radiology: Limited use of explainable AI?",
+  "year": 2022,
+  "first": "Groen",
+  "journal": "European Journal of Radiology",
+  "vol": "157",
+  "page": "110592"
+ },
+ "doi|10.1016/j.compbiomed.2021.105111": {
+  "title": "Transparency of deep neural networks for medical image analysis: A review of interpretability methods",
+  "year": 2022,
+  "first": "Salahuddin",
+  "journal": "Computers in Biology and Medicine",
+  "vol": "140",
+  "page": "105111"
+ },
+ "doi|10.1016/j.ejrad.2023.110787": {
+  "title": "Explainable AI in medical imaging: An overview for clinical practitioners \u2013 Saliency-based XAI approaches",
+  "year": 2023,
+  "first": "Borys",
+  "journal": "European Journal of Radiology",
+  "vol": "162",
+  "page": "110787"
+ },
+ "doi|10.1016/j.ejrad.2024.111884": {
+  "title": "Current status and future directions of explainable artificial intelligence in medical imaging",
+  "year": 2025,
+  "first": "Saw",
+  "journal": "European Journal of Radiology",
+  "vol": "183",
+  "page": "111884"
+ },
+ "doi|10.1186/s12880-025-02118-w": {
+  "title": "Explainable artificial intelligence (XAI) in medical imaging: a systematic review of techniques, applications, and challenges",
+  "year": 2026,
+  "first": "Ahmed",
+  "journal": "BMC Medical Imaging",
+  "vol": "26",
+  "page": "37"
+ },
+ "doi|10.1148/radiol.2021203786": {
+  "title": "Generative Adversarial Networks to Synthesize Missing T1 and FLAIR MRI Sequences for Use in a Multisequence Brain Tumor Segmentation Model",
+  "year": 2021,
+  "first": "Conte",
+  "journal": "Radiology",
+  "vol": "299",
+  "page": "313-323"
+ },
+ "doi|10.7937/tcia.bdgf-8v37": {
+  "skip": "DataCite (checked at TCIA/OpenNeuro)"
+ },
+ "doi|10.7937/TCIA.709X-DN49": {
+  "skip": "DataCite (checked at TCIA/OpenNeuro)"
+ },
+ "arxiv|2004.07780": {
+  "title": "Shortcut Learning in Deep Neural Networks",
+  "year": 2020,
+  "first": "Geirhos"
+ },
+ "arxiv|1910.04597": {
+  "title": "Machine Learning with Multi-Site Imaging Data: An Empirical Study on the Impact of Scanner Effects",
+  "year": 2019,
+  "first": "Glocker"
+ },
+ "arxiv|1710.10547": {
+  "title": "Interpretation of Neural Networks is Fragile",
+  "year": 2017,
+  "first": "Ghorbani"
+ },
+ "arxiv|1906.07983": {
+  "title": "Explanations can be manipulated and geometry is to blame",
+  "year": 2019,
+  "first": "Dombrowski"
+ },
+ "arxiv|2610.39483": {
+  "title": "Does Federated Training Degrade Explainability? A Comparative Analysis of Grad-CAM Faithfulness in Centralized vs. Federated Deepfake Detection",
+  "year": 2026,
+  "first": "Shahid"
+ },
+ "arxiv|2511.13535": {
+  "title": "Accuracy is Not Enough: Poisoning Interpretability in Federated Learning via Color Skew",
+  "year": 2025,
+  "first": "Riya"
+ },
+ "arxiv|1906.08935": {
+  "title": "Deep Leakage from Gradients",
+  "year": 2019,
+  "first": "Zhu"
+ },
+ "arxiv|2003.14053": {
+  "title": "Inverting Gradients -- How easy is it to break privacy in federated learning?",
+  "year": 2020,
+  "first": "Geiping"
+ },
+ "arxiv|2202.06924": {
+  "title": "Do Gradient Inversion Attacks Make Federated Learning Unsafe?",
+  "year": 2022,
+  "first": "Hatamizadeh"
+ },
+ "arxiv|1610.05820": {
+  "title": "Membership Inference Attacks against Machine Learning Models",
+  "year": 2016,
+  "first": "Shokri"
+ },
+ "arxiv|1607.00133": {
+  "title": "Deep Learning with Differential Privacy",
+  "year": 2016,
+  "first": "Abadi"
+ },
+ "arxiv|1710.06963": {
+  "title": "Learning Differentially Private Recurrent Language Models",
+  "year": 2017,
+  "first": "McMahan"
+ },
+ "arxiv|1807.00459": {
+  "title": "How To Backdoor Federated Learning",
+  "year": 2018,
+  "first": "Bagdasaryan"
+ },
+ "arxiv|1803.01498": {
+  "title": "Byzantine-Robust Distributed Learning: Towards Optimal Statistical Rates",
+  "year": 2018,
+  "first": "Yin"
+ },
+ "arxiv|1506.02142": {
+  "title": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning",
+  "year": 2015,
+  "first": "Gal"
+ },
+ "arxiv|1612.01474": {
+  "title": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles",
+  "year": 2016,
+  "first": "Lakshminarayanan"
+ },
+ "arxiv|1706.04599": {
+  "title": "On Calibration of Modern Neural Networks",
+  "year": 2017,
+  "first": "Guo"
+ },
+ "arxiv|2107.07511": {
+  "title": "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification",
+  "year": 2021,
+  "first": "Angelopoulos"
+ },
+ "arxiv|1807.03888": {
+  "title": "A Simple Unified Framework for Detecting Out-of-Distribution Samples and Adversarial Attacks",
+  "year": 2018,
+  "first": "Lee"
+ },
+ "arxiv|1911.13273": {
+  "title": "Confidence Calibration and Predictive Uncertainty Estimation for Deep Medical Image Segmentation",
+  "year": 2019,
+  "first": "Mehrtash"
+ },
+ "arxiv|1907.03338": {
+  "title": "Assessing Reliability and Challenges of Uncertainty Estimations for Medical Image Segmentation",
+  "year": 2019,
+  "first": "Jungo"
+ },
+ "arxiv|2112.10074": {
+  "title": "QU-BraTS: MICCAI BraTS 2020 Challenge on Quantifying Uncertainty in Brain Tumor Segmentation - Analysis of Ranking Scores and Benchmarking Results",
+  "year": 2021,
+  "first": "Mehta"
+ },
+ "doi|10.1371/journal.pmed.1002683": {
+  "title": "Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study",
+  "year": 2018,
+  "first": "Zech",
+  "journal": "PLOS Medicine",
+  "vol": "15",
+  "page": "e1002683"
+ },
+ "doi|10.1038/s42256-021-00338-7": {
+  "title": "AI for radiographic COVID-19 detection selects shortcuts over signal",
+  "year": 2021,
+  "first": "DeGrave",
+  "journal": "Nature Machine Intelligence",
+  "vol": "3",
+  "page": "610-619"
+ },
+ "doi|10.1145/3133956.3133982": {
+  "title": "Practical Secure Aggregation for Privacy-Preserving Machine Learning",
+  "year": 2017,
+  "first": "Bonawitz",
+  "journal": "Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security",
+  "vol": null,
+  "page": "1175-1191"
+ },
+ "doi|10.1148/ryai.240637": {
+  "title": "Privacy-preserving Federated Learning and Uncertainty Quantification                     in Medical Imaging",
+  "year": 2025,
+  "first": "Koutsoubis",
+  "journal": "Radiology: Artificial Intelligence",
+  "vol": "7",
+  "page": "e240637"
+ },
+ "doi|10.3389/frai.2026.1754000": {
+  "title": "A federated multimodal deep learning framework for brain tumor classification using MRI",
+  "year": 2026,
+  "first": "Lakshmi Vasanthi",
+  "journal": "Frontiers in Artificial Intelligence",
+  "vol": "9",
+  "page": "1754000"
+ },
+ "doi|10.1038/s42256-020-0186-1": {
+  "title": "Secure, privacy-preserving and federated machine learning in medical imaging",
+  "year": 2020,
+  "first": "Kaissis",
+  "journal": "Nature Machine Intelligence",
+  "vol": "2",
+  "page": "305-311"
+ },
+ "doi|10.1093/jamia/ocad171": {
+  "title": "Image-encoded biological and non-biological variables may be used as shortcuts in deep learning models trained on multisite neuroimaging data",
+  "year": 2023,
+  "first": "Souza",
+  "journal": "Journal of the American Medical Informatics Association",
+  "vol": "30",
+  "page": "1925-1933"
+ },
+ "doi|10.1109/JBHI.2024.3352513": {
+  "title": "Identifying Biases in a Multicenter MRI Database for Parkinson's Disease Classification: Is the Disease Classifier a Secret Site Classifier?",
+  "year": 2024,
+  "first": "Souza",
+  "journal": "IEEE Journal of Biomedical and Health Informatics",
+  "vol": "28",
+  "page": "2047-2054"
+ },
+ "doi|10.1016/S2589-7500(22": {
+  "error": "ERR HTTP Error 404: Not Found"
+ },
+ "doi|10.1038/s41746-022-00720-8": {
+  "title": "Confounders mediate AI prediction of demographics in medical imaging",
+  "year": 2022,
+  "first": "Duffy",
+  "journal": "npj Digital Medicine",
+  "vol": "5",
+  "page": "188"
+ },
+ "doi|10.1148/ryai.210299": {
+  "title": "Rethinking Annotation Granularity for Overcoming Shortcuts in Deep Learning\u2013based Radiograph Diagnosis: A Multicenter Study",
+  "year": 2022,
+  "first": "Luo",
+  "journal": "Radiology: Artificial Intelligence",
+  "vol": "4",
+  "page": "e210299"
+ },
+ "doi|10.1371/journal.pone.0274098": {
+  "title": "Deep learning models for COVID-19 chest x-ray classification: Preventing shortcut learning using feature disentanglement",
+  "year": 2022,
+  "first": "Trivedi",
+  "journal": "PLOS ONE",
+  "vol": "17",
+  "page": "e0274098"
+ },
+ "doi|10.1117/1.JMI.9.6.061102": {
+  "title": "Fairness-related performance and explainability effects in deep learning models for brain image analysis",
+  "year": 2022,
+  "first": "Stanley",
+  "journal": "Journal of Medical Imaging",
+  "vol": "9",
+  "page": "1-17"
+ },
+ "doi|10.1016/j.neuroimage.2020.117689": {
+  "title": "Deep learning-based unlearning of dataset bias for MRI harmonisation and confound removal",
+  "year": 2021,
+  "first": "Dinsdale",
+  "journal": "NeuroImage",
+  "vol": "228",
+  "page": "117689"
+ },
+ "doi|10.1016/j.neuroimage.2022.119637": {
+  "title": "OpenBHB: a Large-Scale Multi-Site Brain MRI Data-set for Age Prediction and Debiasing",
+  "year": 2022,
+  "first": "Dufumier",
+  "journal": "NeuroImage",
+  "vol": "263",
+  "page": "119637"
+ },
+ "doi|10.1016/j.neuroimage.2022.119297": {
+  "title": "A deep learning-based multisite neuroimage harmonization framework established with a traveling-subject dataset",
+  "year": 2022,
+  "first": "Tian",
+  "journal": "NeuroImage",
+  "vol": "257",
+  "page": "119297"
+ },
+ "doi|10.1016/j.media.2024.103090": {
+  "title": "Fighting the scanner effect in brain MRI segmentation with a progressive level-of-detail network trained on multi-site data",
+  "year": 2024,
+  "first": "Svanera",
+  "journal": "Medical Image Analysis",
+  "vol": "93",
+  "page": "103090"
+ },
+ "doi|10.1002/hbm.70085": {
+  "title": "Assessment of\n                    <scp>ComBat</scp>\n                    Harmonization Performance on Structural\n                    <scp>Magnetic Resonance Imaging</scp>\n                    Measurements",
+  "year": 2024,
+  "first": "Tassi",
+  "journal": "Human Brain Mapping",
+  "vol": "45",
+  "page": "e70085"
+ },
+ "doi|10.1002/jmri.70221": {
+  "title": "Evaluation of Image\u2010Level Harmonization Methods for Multi\u2010Center\n                    <scp>MR</scp>\n                    Neuroimaging",
+  "year": 2026,
+  "first": "Ho",
+  "journal": "Journal of Magnetic Resonance Imaging",
+  "vol": "63",
+  "page": "1257-1269"
+ },
+ "doi|10.1109/TMI.2023.3239391": {
+  "title": "Do Gradient Inversion Attacks Make Federated Learning Unsafe?",
+  "year": 2023,
+  "first": "Hatamizadeh",
+  "journal": "IEEE Transactions on Medical Imaging",
+  "vol": "42",
+  "page": "2044-2056"
+ },
+ "doi|10.1038/s41598-022-05539-7": {
+  "title": "Federated learning and differential privacy for medical image analysis",
+  "year": 2022,
+  "first": "Adnan",
+  "journal": "Scientific Reports",
+  "vol": "12",
+  "page": "1953"
+ },
+ "doi|10.1038/s41598-025-95858-2": {
+  "title": "Federated learning with differential privacy for breast cancer diagnosis enabling secure data sharing and model integrity",
+  "year": 2025,
+  "first": "Shukla",
+  "journal": "Scientific Reports",
+  "vol": "15",
+  "page": "13061"
+ },
+ "doi|10.3389/fnagi.2024.1324032": {
+  "title": "Secure federated learning for Alzheimer's disease detection",
+  "year": 2024,
+  "first": "Mitrovska",
+  "journal": "Frontiers in Aging Neuroscience",
+  "vol": "16",
+  "page": "1324032"
+ },
+ "doi|10.1038/s41467-023-38569-4": {
+  "title": "Decentralized federated learning through proxy model sharing",
+  "year": 2023,
+  "first": "Kalra",
+  "journal": "Nature Communications",
+  "vol": "14",
+  "page": "2899"
+ },
+ "doi|10.1038/s41746-021-00489-2": {
+  "title": "Privacy-first health research with federated learning",
+  "year": 2021,
+  "first": "Sadilek",
+  "journal": "npj Digital Medicine",
+  "vol": "4",
+  "page": "132"
+ },
+ "doi|10.2196/41588": {
+  "title": "Federated Machine Learning, Privacy-Enhancing Technologies, and Data Protection Laws in Medical Research: Scoping Review",
+  "year": 2023,
+  "first": "Brauneck",
+  "journal": "Journal of Medical Internet Research",
+  "vol": "25",
+  "page": "e41588"
+ },
+ "doi|10.1146/annurev-bioeng-080125-041414": {
+  "title": "Federated Learning in Healthcare: From Research to Real-World Deployment",
+  "year": 2026,
+  "first": "Bakas",
+  "journal": "Annual Review of Biomedical Engineering",
+  "vol": "28",
+  "page": "163-186"
+ },
+ "doi|10.1016/j.cmpb.2024.108571": {
+  "title": "Preserving privacy in healthcare: A systematic review of deep learning approaches for synthetic data generation",
+  "year": 2025,
+  "first": "Liu",
+  "journal": "Computer Methods and Programs in Biomedicine",
+  "vol": "260",
+  "page": "108571"
+ },
+ "doi|10.1016/j.artmed.2024.102830": {
+  "title": "Trustworthy clinical AI solutions: A unified review of uncertainty quantification in Deep Learning models for medical image analysis",
+  "year": 2024,
+  "first": "Lambert",
+  "journal": "Artificial Intelligence in Medicine",
+  "vol": "150",
+  "page": "102830"
+ },
+ "doi|10.1148/ryai.2021210031": {
+  "title": "A Radiology-focused Review of Predictive Uncertainty for AI Interpretability in Computer-assisted Segmentation",
+  "year": 2021,
+  "first": "McCrindle",
+  "journal": "Radiology: Artificial Intelligence",
+  "vol": "3",
+  "page": "e210031"
+ },
+ "doi|10.1016/j.compbiomed.2023.107096": {
+  "title": "Calibrating ensembles for scalable uncertainty quantification in deep learning-based medical image segmentation",
+  "year": 2023,
+  "first": "Buddenkotte",
+  "journal": "Computers in Biology and Medicine",
+  "vol": "163",
+  "page": "107096"
+ },
+ "doi|10.1002/mp.16695": {
+  "title": "Quantifying U\u2010Net uncertainty in multi\u2010parametric MRI\u2010based glioma segmentation by spherical image projection",
+  "year": 2023,
+  "first": "Yang",
+  "journal": "Medical Physics",
+  "vol": "51",
+  "page": "1931-1943"
+ },
+ "doi|10.1007/s00521-022-08016-4": {
+  "title": "Region-based evidential deep learning to quantify uncertainty and improve robustness of brain tumor segmentation",
+  "year": 2022,
+  "first": "Li",
+  "journal": "Neural Computing and Applications",
+  "vol": "35",
+  "page": "22071-22085"
+ },
+ "doi|10.1038/s43856-024-00528-5": {
+  "title": "Application of simultaneous uncertainty quantification and segmentation for oropharyngeal cancer use-case with Bayesian deep learning",
+  "year": 2024,
+  "first": "Sahlsten",
+  "journal": "Communications Medicine",
+  "vol": "4",
+  "page": "110"
+ },
+ "doi|10.1145/3593013.3594102": {
+  "title": "Improving Fairness in AI Models on Electronic Health Records: The Case for Federated Learning Methods",
+  "year": 2023,
+  "first": "Poulain",
+  "journal": "2023 ACM Conference on Fairness Accountability and Transparency",
+  "vol": null,
+  "page": "1599-1608"
+ },
+ "doi|10.1109/JBHI.2020.3040015": {
+  "title": "Variation-Aware Federated Learning With Multi-Source Decentralized Medical Image Data",
+  "year": 2021,
+  "first": "Yan",
+  "journal": "IEEE Journal of Biomedical and Health Informatics",
+  "vol": "25",
+  "page": "2615-2628"
+ },
+ "doi|10.3389/fradi.2026.1976540/full": {
+  "error": "ERR HTTP Error 404: Not Found"
+ },
+ "doi|10.1007/s10462-025-11489-z": {
+  "title": "Advancements and challenges of federated learning in medical imaging: a systematic literature review",
+  "year": 2026,
+  "first": "Ghosh",
+  "journal": "Artificial Intelligence Review",
+  "vol": "59",
+  "page": "87"
+ },
+ "doi|10.3389/frai.2026.1959004/full": {
+  "error": "ERR HTTP Error 404: Not Found"
+ },
+ "doi|10.3389/frai.2026.1787508/full": {
+  "error": "ERR HTTP Error 404: Not Found"
+ },
+ "doi|10.3389/frai.2026.1767612/full": {
+  "error": "ERR HTTP Error 404: Not Found"
+ },
+ "doi|10.3389/frai.2026.1754000/full": {
+  "error": "ERR HTTP Error 404: Not Found"
+ },
+ "doi|10.3389/fradi.2025.1648145/full": {
+  "error": "ERR HTTP Error 404: Not Found"
+ },
+ "doi|10.3389/fonc.2025.1535478/full": {
+  "error": "ERR HTTP Error 404: Not Found"
+ },
+ "doi|10.1016/j.dib.2021.107191\\": {
+  "error": "ERR HTTP Error 404: Not Found"
+ },
+ "arxiv|2506.14318": {
+  "title": "BRISC: Annotated Dataset for Brain Tumor Segmentation and Classification",
+  "year": 2025,
+  "first": "Fateh"
+ },
+ "doi|10.1038/s41597-024-03350-9": {
+  "title": "A multi-institutional meningioma MRI dataset for automated multi-sequence image segmentation",
+  "year": 2024,
+  "first": "LaBella",
+  "journal": "Scientific Data",
+  "vol": "11",
+  "page": "496"
+ },
+ "arxiv|2402.05294": {
+  "title": "Examining Modality Incongruity in Multimodal Federated Learning for Medical Vision and Language-based Disease Detection",
+  "year": 2024,
+  "first": "Saha"
+ },
+ "arxiv|2604.12970": {
+  "title": "Probabilistic Feature Imputation and Uncertainty-Aware Multimodal Federated Aggregation",
+  "year": 2026,
+  "first": "Shahid"
+ },
+ "doi|10.1016/j.dib.2021.107191": {
+  "title": "The Erasmus Glioma Database (EGD): Structural MRI scans, WHO 2016 subtypes, and segmentations of 774 patients with glioma",
+  "year": 2021,
+  "first": "van der Voort",
+  "journal": "Data in Brief",
+  "vol": "37",
+  "page": "107191"
+ }
+}
