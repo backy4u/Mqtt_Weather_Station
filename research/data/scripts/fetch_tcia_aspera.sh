@@ -13,9 +13,10 @@
 # Usage: bash fetch_tcia_aspera.sh <package> <destination>
 #   package: ucsf_pdgm_v5 | upenn_gbm_nifti | upenn_gbm_v2 | brats_africa
 #
-# Sizes from the TCIA collection pages: UCSF-PDGM 142 GB (all sequences incl.
-# DWI/DTI/SWI/ASL/HARDI + masks), UPenn-GBM NIfTI ~42 GB (includes the original
-# UPenn automatic and manually corrected segmentations), BraTS-Africa 7 GB.
+# Sizes from the TCIA collection pages (checked 2026-11-28): UCSF-PDGM 142 GB
+# (495 patients / 501 scans; all sequences incl. DWI/SWI/ASL/HARDI + masks),
+# UPenn-GBM NIfTI 69 GB (incl. 611 automatic and 232 corrected segmentations),
+# BraTS-Africa NIfTI 1.6 GB (146 patients).
 set -euo pipefail
 
 declare -A PKG=(

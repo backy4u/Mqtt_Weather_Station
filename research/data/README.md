@@ -10,17 +10,17 @@ tables and the scripts that fetch the full images from their original sources.
 | --- | --- | --- | --- | --- |
 | BraTS 2021 training | 1,251 | T1, T1-Gd, T2, FLAIR + expert masks | Kaggle `dschettler8845/brats-2021-task1` (13.4 GB, full archive) | Available on Kaggle |
 | FeTS 2022 institution split | 1,251 cases, 23 institutions | Real hospital of every BraTS 2021 case | FeTS GitHub | In `metadata/` |
-| UCSF-PDGM v5 | 501 | All sequences (incl. DWI, DTI, SWI, ASL, HARDI) + masks, 142 GB | TCIA Aspera package 1065 | Needs Aspera (UDP) - see `fetch_tcia_aspera.sh`; clinical table in `metadata/` |
+| UCSF-PDGM v5 | 495 patients (501 scans) | All sequences (incl. DWI, DTI, SWI, ASL, HARDI) + masks, 142 GB | TCIA Aspera package 1065 | Needs Aspera (UDP) - see `fetch_tcia_aspera.sh`; clinical table in `metadata/` |
 | UPenn-GBM MRI | 630 (671 scans) | Structural + DSC + DTI, 138 GB DICOM | NCI Imaging Data Commons over HTTPS | Script tested: `fetch_upenn_idc.py` |
-| UPenn-GBM original masks | 611 | UPenn automatic + manually corrected masks | TCIA Aspera package 604 | Needs Aspera; IDC has only AI (AIMI) masks |
+| UPenn-GBM original masks | 611 scans automatic, 232 corrected | UPenn automatic + neuroradiologist-corrected masks | TCIA Aspera package 604 (69 GB NIfTI) | Needs Aspera; IDC has only AI (AIMI) masks |
 | BraTS-Africa | 146 | 4 sequences + masks | Kaggle `evgeniynn/brats-africa` (730 files = 146 x 5); TCIA package 948 | Available on Kaggle |
 | TCGA-GBM / TCGA-LGG clinical | 617 / 516 | Demographics, diagnoses, exposures | NCI GDC API | In `metadata/` |
-| OpenNeuro ds007045 (glioblastoma, 8 hospitals) | 363 | T1, T1-Gd, T2, FLAIR raw + MNI-registered + neuroradiologist-reviewed masks; sex, age, MGMT, scanner model, field strength per patient; 19 GB; CC0 | OpenNeuro public S3 (HTTPS) | Metadata in `metadata/ds007045_*`; images downloadable directly |
+| OpenNeuro ds007045 (glioblastoma, 8 hospitals) | 363 | T1, T1-Gd, T2, FLAIR raw + MNI-registered + neuroradiologist-reviewed masks (363 patients in v2.0.1; the paper describes 337); sex, age, MGMT, scanner model, field strength per patient; 19 GB; CC0 | OpenNeuro public S3 (HTTPS) | Metadata in `metadata/ds007045_*`; images downloadable directly |
 | Erasmus Glioma Database | 774 | 4 sequences, grade, IDH, 1p/19q, masks | Health-RI XNAT (offline) | Data request email needed |
-| LUMIERE | 91 | Longitudinal GBM MRI + masks | Figshare | Kaggle copy has 69 patients only - use Figshare |
+| LUMIERE | 91 | Longitudinal GBM MRI, automatic masks (DeepBraTumIA, HD-GLIO-AUTO), RANO ratings | Figshare | Kaggle copy has 69 patients only - use Figshare |
 
 Kaggle copies that are **not** complete and must not be used:
-`venkatacharan23/ucsf-upright-sir24` (495 patients, 6 sequences, no masks),
+`venkatacharan23/ucsf-upright-sir24` (all 495 patients but only 6 sequences and no masks),
 `saifkhancse/ucsf-pdgm-part-1` (interrupted Aspera download, `.partial` files),
 `vihansanthosh/ucsf-pdgm-full-62` (subset), `rukiyeaydn/ucsf-pdgm-filtered` (stripped).
 
