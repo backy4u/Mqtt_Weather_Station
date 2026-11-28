@@ -1,0 +1,47 @@
+# Data for the federated glioma study
+
+Complete datasets only: every patient and every sequence or label a source provides.
+Images are not stored in git (too large). This folder keeps the small metadata
+tables and the scripts that fetch the full images from their original sources.
+
+## Status (2026-11-28)
+
+| Dataset | Patients | What is complete | Source used | Status |
+| --- | --- | --- | --- | --- |
+| BraTS 2021 training | 1,251 | T1, T1-Gd, T2, FLAIR + expert masks | Kaggle `dschettler8845/brats-2021-task1` (13.4 GB, full archive) | Available on Kaggle |
+| FeTS 2022 institution split | 1,251 cases, 23 institutions | Real hospital of every BraTS 2021 case | FeTS GitHub | In `metadata/` |
+| UCSF-PDGM v5 | 501 | All sequences (incl. DWI, DTI, SWI, ASL, HARDI) + masks, 142 GB | TCIA Aspera package 1065 | Needs Aspera (UDP) - see `fetch_tcia_aspera.sh`; clinical table in `metadata/` |
+| UPenn-GBM MRI | 630 (671 scans) | Structural + DSC + DTI, 138 GB DICOM | NCI Imaging Data Commons over HTTPS | Script tested: `fetch_upenn_idc.py` |
+| UPenn-GBM original masks | 611 | UPenn automatic + manually corrected masks | TCIA Aspera package 604 | Needs Aspera; IDC has only AI (AIMI) masks |
+| BraTS-Africa | 146 | 4 sequences + masks | Kaggle `evgeniynn/brats-africa` (730 files = 146 x 5); TCIA package 948 | Available on Kaggle |
+| TCGA-GBM / TCGA-LGG clinical | 617 / 516 | Demographics, diagnoses, exposures | NCI GDC API | In `metadata/` |
+| Erasmus Glioma Database | 774 | 4 sequences, grade, IDH, 1p/19q, masks | Health-RI XNAT (offline) | Data request email needed |
+| LUMIERE | 91 | Longitudinal GBM MRI + masks | Figshare | Kaggle copy has 69 patients only - use Figshare |
+
+Kaggle copies that are **not** complete and must not be used:
+`venkatacharan23/ucsf-upright-sir24` (495 patients, 6 sequences, no masks),
+`saifkhancse/ucsf-pdgm-part-1` (interrupted Aspera download, `.partial` files),
+`vihansanthosh/ucsf-pdgm-full-62` (subset), `rukiyeaydn/ucsf-pdgm-filtered` (stripped).
+
+## Key facts found while preparing the data
+
+* FeTS institution 18 (382 cases) is UCSF: all 262 UCSF-PDGM patients that are in
+  BraTS 2021 training fall there. Using UCSF-PDGM as an unseen hospital therefore
+  requires removing institution 18 from training (`metadata/hospital_map.csv`).
+* Case counts per FeTS institution are very uneven: 511, 382, 47, 35, 35, 34, 33, 30,
+  22, then 15 down to 4.
+* UPenn-GBM has no BraTS IDs. BraTS 2021 includes UPenn cases, so duplicates between
+  UPenn-GBM and BraTS must be found by image matching before UPenn is used as a
+  separate hospital (both are CaPTk-preprocessed to SRI24 space).
+
+## Scripts
+
+* `scripts/fetch_metadata.sh` - all small tables in `metadata/`
+* `scripts/build_hospital_map.py` - BraTS case -> institution, UCSF overlap
+* `scripts/fetch_upenn_idc.py` - full UPenn-GBM from IDC, DICOM -> NIfTI, resumable
+* `scripts/fetch_tcia_aspera.sh` - UCSF-PDGM, UPenn NIfTI, BraTS-Africa from TCIA
+
+## Licences
+
+BraTS 2021 training, UCSF-PDGM, UPenn-GBM and BraTS-Africa: CC BY 4.0 (cite the
+dataset papers). TCGA clinical data: NCI GDC open access. EGD: data use agreement.
