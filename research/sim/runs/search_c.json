@@ -1,0 +1,16 @@
+[
+ [
+  {
+   "name": "s5search_proposed_r16_tau2.0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 50,
+    "test": false,
+    "method": "proposed",
+    "rank": 16,
+    "tau": 2.0
+   }
+  }
+ ]
+]

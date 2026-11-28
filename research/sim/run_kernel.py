@@ -2,7 +2,8 @@
 simulations in parallel, one per T4 GPU (CUDA_VISIBLE_DEVICES=0 / 1).
 
 Env/consts set by the builder:
-  RUNS     list of {"name": ..., "cfg": {...}}  (max 2)
+  RUNS     list (max 2, one per GPU); each entry is {"name": ..., "cfg": {...}}
+           or a list of such specs run one after another on that GPU
   RESUME   path pattern under /kaggle/input holding <name>/state.pt from a
            previous session (optional)
 Outputs: /kaggle/working/<name>/{log.txt, state.pt, report.json,
@@ -12,6 +13,7 @@ import glob, json, os, subprocess, sys, time
 from pathlib import Path
 
 OUT = Path(os.environ.get("FEDGLIO_OUT", "/kaggle/working"))
+SESSION_TRAIN_H = 10.2  # from session start; data prep (~0.45 h) is inside this
 
 
 def prepare(log):
@@ -34,21 +36,29 @@ def prepare(log):
 
 def main():
     if os.environ.get("FEDGLIO_WORKER"):
-        spec = json.loads(os.environ["FEDGLIO_WORKER"])
+        specs = json.loads(os.environ["FEDGLIO_WORKER"])
+        specs = specs if isinstance(specs, list) else [specs]
         rows = json.loads(Path("/tmp/rows.json").read_text())
-        out = OUT / spec["name"]; out.mkdir(parents=True, exist_ok=True)
-        lf = open(out / "log.txt", "a")
+        deadline = float(os.environ["FEDGLIO_DEADLINE"])
+        for spec in specs:
+            out = OUT / spec["name"]; out.mkdir(parents=True, exist_ok=True)
+            lf = open(out / "log.txt", "a")
 
-        def log(*a):
-            s = time.strftime("%H:%M:%S ") + " ".join(str(x) for x in a)
-            print(f"[{spec['name']}] {s}", flush=True); lf.write(s + "\n"); lf.flush()
-        resume = None
-        for p in glob.glob(f"/kaggle/input/**/{spec['name']}/state.pt", recursive=True):
-            resume = p
-        if resume:
-            log("resume from", resume)
-        res = run(spec["cfg"], rows, out, log, resume=resume)
-        log("RESULT", json.dumps(res, default=str))
+            def log(*a, _n=spec["name"], _f=lf):
+                s = time.strftime("%H:%M:%S ") + " ".join(str(x) for x in a)
+                print(f"[{_n}] {s}", flush=True); _f.write(s + "\n"); _f.flush()
+            cfg = dict(spec["cfg"])
+            left_h = (deadline - time.time()) / 3600
+            cfg["time_budget_h"] = min(cfg.get("time_budget_h", 10.0), left_h)
+            if left_h < 0.25:
+                log("no session time left; not started"); continue
+            resume = None
+            for p in glob.glob(f"/kaggle/input/**/{spec['name']}/state.pt", recursive=True):
+                resume = p
+            if resume:
+                log("resume from", resume)
+            res = run(cfg, rows, out, log, resume=resume)
+            log("RESULT", json.dumps(res, default=str))
         return
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps", "monai==1.5.2", "nibabel"], check=True)
     t = time.time()
@@ -58,10 +68,13 @@ def main():
     with open(OUT / "federation.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     print(f"data ready in {time.time()-t:.0f}s", flush=True)
+    # training stops by this time so test evaluation still fits in Kaggle's 12 h limit
+    deadline = t + SESSION_TRAIN_H * 3600
     procs = []
     for gpu, spec in enumerate(RUNS):
         env = {**os.environ, "CUDA_VISIBLE_DEVICES": str(gpu), "FEDGLIO_WORKER": json.dumps(spec),
-               "FEDGLIO_NW": str(max(1, os.cpu_count() // len(RUNS)))}
+               "FEDGLIO_NW": str(max(1, os.cpu_count() // len(RUNS))),
+               "FEDGLIO_DEADLINE": str(deadline)}
         procs.append(subprocess.Popen([sys.executable, __file__], env=env))
     codes = [p.wait() for p in procs]
     print("worker exit codes", codes, flush=True)

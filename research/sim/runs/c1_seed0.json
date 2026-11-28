@@ -1,0 +1,45 @@
+[
+ [
+  {
+   "name": "s2_local_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "method": "local"
+   }
+  },
+  {
+   "name": "s4search_fedprox_mu0.001",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 50,
+    "test": false,
+    "method": "fedprox",
+    "mu": 0.001
+   }
+  }
+ ],
+ [
+  {
+   "name": "s3_fedavg_real_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "method": "fedavg",
+    "split": "real"
+   }
+  },
+  {
+   "name": "s4search_fedprox_mu0.01",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 50,
+    "test": false,
+    "method": "fedprox",
+    "mu": 0.01
+   }
+  }
+ ]
+]
