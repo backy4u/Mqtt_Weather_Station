@@ -15,6 +15,7 @@ tables and the scripts that fetch the full images from their original sources.
 | UPenn-GBM original masks | 611 | UPenn automatic + manually corrected masks | TCIA Aspera package 604 | Needs Aspera; IDC has only AI (AIMI) masks |
 | BraTS-Africa | 146 | 4 sequences + masks | Kaggle `evgeniynn/brats-africa` (730 files = 146 x 5); TCIA package 948 | Available on Kaggle |
 | TCGA-GBM / TCGA-LGG clinical | 617 / 516 | Demographics, diagnoses, exposures | NCI GDC API | In `metadata/` |
+| OpenNeuro ds007045 (glioblastoma, 8 hospitals) | 363 | T1, T1-Gd, T2, FLAIR raw + MNI-registered + neuroradiologist-reviewed masks; sex, age, MGMT, scanner model, field strength per patient; 19 GB; CC0 | OpenNeuro public S3 (HTTPS) | Metadata in `metadata/ds007045_*`; images downloadable directly |
 | Erasmus Glioma Database | 774 | 4 sequences, grade, IDH, 1p/19q, masks | Health-RI XNAT (offline) | Data request email needed |
 | LUMIERE | 91 | Longitudinal GBM MRI + masks | Figshare | Kaggle copy has 69 patients only - use Figshare |
 
