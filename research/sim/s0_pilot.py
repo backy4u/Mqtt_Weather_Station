@@ -29,7 +29,7 @@ def save():
 
 
 def main():
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "monai==1.4.0", "nibabel"], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps", "monai==1.5.2", "nibabel"], check=True)
     import numpy as np, torch
     REPORT["env"] = {"torch": torch.__version__, "cuda": torch.cuda.is_available(),
                      "gpus": [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())],
