@@ -268,11 +268,13 @@ def make_splits(rows: list[dict], metas: dict, seed: int = 0) -> list[dict]:
 # --------------------------------------------------------------------------
 def make_unet():
     """Residual 3D U-Net (MONAI DynUNet), 5 levels, 32-320 channels, instance
-    norm, LeakyReLU 0.01, deep supervision on 2 extra decoder levels."""
+    norm with learnable affine (needed so FedBN / local-norm methods have
+    parameters to keep local), LeakyReLU 0.01, deep supervision on 2 extra
+    decoder levels."""
     from monai.networks.nets import DynUNet
     return DynUNet(spatial_dims=3, in_channels=4, out_channels=3,
                    kernel_size=[3] * 5, strides=[1, 2, 2, 2, 2], upsample_kernel_size=[2, 2, 2, 2],
-                   filters=[32, 64, 128, 256, 320], norm_name="instance",
+                   filters=[32, 64, 128, 256, 320], norm_name=("instance", {"affine": True}),
                    act_name=("leakyrelu", {"negative_slope": 0.01, "inplace": True}),
                    deep_supervision=True, deep_supr_num=2, res_block=True)
 
@@ -323,7 +325,9 @@ class PatchDataset:
 
     def __getitem__(self, i):
         import torch
-        rng = np.random.default_rng((self.seed, i, os.getpid(), time.time_ns() % 1_000_003))
+        import torch.utils.data as tud
+        wi = tud.get_worker_info()
+        rng = np.random.default_rng((self.seed, i, wi.id if wi else 0))
         cid = self.cases[rng.integers(len(self.cases))]
         img = np.load(CACHE / f"{cid}_img.npy", mmap_mode="r")
         lab = np.load(CACHE / f"{cid}_lab.npy", mmap_mode="r")
