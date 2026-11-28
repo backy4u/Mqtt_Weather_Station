@@ -1,0 +1,2 @@
+method,label,seeds,test_patients,macro_dice,ci_low,ci_high,seed_sd,dice_ET,dice_TC,dice_WT,patient_mean_dice,worst_hospital,worst_hospital_dice,hd95_ET,hd95_TC,hd95_WT,unseen_africa_dice,hospitals_gaining_vs_local
+Centralized (pooled),s1_centralized,1,396,0.9007802238158034,0.8834787446185567,0.9150676435904032,,0.8582041595114495,0.9111176647474556,0.9330188471885054,0.9024902967504255,H04,0.7220652666579851,2.4633735640167735,2.2782946516146905,2.7704674364492576,0.8093560198662956,

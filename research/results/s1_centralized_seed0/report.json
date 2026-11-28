@@ -1,0 +1,147 @@
+{
+ "cfg": {
+  "method": "centralized",
+  "seed": 0,
+  "rounds": 150,
+  "clients_per_round": 8,
+  "local_steps": 50,
+  "patch": 128,
+  "batch": 2,
+  "lr": 0.0002,
+  "wd": 1e-05,
+  "split": "real",
+  "mu": 0.01,
+  "lam": 1.0,
+  "rank": 8,
+  "tau": 1.0,
+  "sigma": 0.1,
+  "val_every": 10,
+  "val_per_h": 5,
+  "tta": true,
+  "time_budget_h": 10.0,
+  "central_steps": 7500,
+  "test": true
+ },
+ "deviations": [
+  "Flower replaced by an equivalent in-process sequential client loop (checkpoint/resume across Kaggle sessions).",
+  "Instance norm uses learnable affine parameters (MONAI default is affine=False, which would leave FedBN nothing local).",
+  "Patch sampling: 1/3 of patches centred on tumour (nnU-Net style); Article 1 did not specify.",
+  "SCAFFOLD control-variate correction is added to the gradient before the AdamW step (shared optimizer across methods).",
+  "Validation during training: every 10 rounds on up to 5 validation patients per hospital, without TTA."
+ ],
+ "history": [
+  {
+   "who": "ALL",
+   "step": 500,
+   "loss": 1.0556779400110246,
+   "val": 0.7776573313879872
+  },
+  {
+   "who": "ALL",
+   "step": 1000,
+   "loss": 0.6154441299438477,
+   "val": 0.8025686222817718
+  },
+  {
+   "who": "ALL",
+   "step": 1500,
+   "loss": 0.35348753482103346,
+   "val": 0.8434780160915328
+  },
+  {
+   "who": "ALL",
+   "step": 2000,
+   "loss": 0.21245657981932164,
+   "val": 0.8495094657896184
+  },
+  {
+   "who": "ALL",
+   "step": 2500,
+   "loss": 0.17167931400239467,
+   "val": 0.859842030590318
+  },
+  {
+   "who": "ALL",
+   "step": 3000,
+   "loss": 0.1672301756888628,
+   "val": 0.871340412154854
+  },
+  {
+   "who": "ALL",
+   "step": 3500,
+   "loss": 0.14649871478974819,
+   "val": 0.864426362920884
+  },
+  {
+   "who": "ALL",
+   "step": 4000,
+   "loss": 0.13709589932858943,
+   "val": 0.8798044182368974
+  },
+  {
+   "who": "ALL",
+   "step": 4500,
+   "loss": 0.13751985163986682,
+   "val": 0.8772439648991719
+  },
+  {
+   "who": "ALL",
+   "step": 5000,
+   "loss": 0.1300385280996561,
+   "val": 0.8848052702956438
+  },
+  {
+   "who": "ALL",
+   "step": 5500,
+   "loss": 0.13005154831707477,
+   "val": 0.8882947548554689
+  },
+  {
+   "who": "ALL",
+   "step": 6000,
+   "loss": 0.12867883975058794,
+   "val": 0.8884412254286406
+  },
+  {
+   "who": "ALL",
+   "step": 6500,
+   "loss": 0.11786180497705936,
+   "val": 0.8899312005794956
+  },
+  {
+   "who": "ALL",
+   "step": 7000,
+   "loss": 0.11666029445081949,
+   "val": 0.8920959464688779
+  },
+  {
+   "who": "ALL",
+   "step": 7500,
+   "loss": 0.12128446857631206,
+   "val": 0.8921275396426719
+  }
+ ],
+ "test": {
+  "macro_dice": 0.9007802238158035,
+  "per_hospital": {
+   "H01": 0.9197720877184591,
+   "H02": 0.9146525826875609,
+   "H03": 0.8778929955736215,
+   "H04": 0.7220652666579851,
+   "H05": 0.9484545621476886,
+   "H06": 0.9153310933635712,
+   "H07": 0.9574947546194664,
+   "H08": 0.9065150838255165,
+   "H09": 0.8621580098246003,
+   "H10": 0.8991636402992673,
+   "H11": 0.8609962986690513,
+   "H12": 0.9334134930114092,
+   "H13": 0.8036207190947248,
+   "H14": 0.9558816907494366,
+   "H15": 0.9720712504744519,
+   "H16": 0.9146155958555867,
+   "H17": 0.9491646802962612
+  },
+  "unseen": 0.8093560198662956
+ }
+}
