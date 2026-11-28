@@ -1,0 +1,11 @@
+11:09:32 round 10 loss 0.764 val macro Dice 0.7944 (0.958 h)
+12:11:21 round 20 loss 0.457 val macro Dice 0.8323 (1.988 h)
+13:13:30 round 30 loss 0.230 val macro Dice 0.8594 (3.025 h)
+14:15:45 round 40 loss 0.164 val macro Dice 0.8634 (4.063 h)
+15:18:01 round 50 loss 0.131 val macro Dice 0.8703 (5.1 h)
+16:20:12 round 60 loss 0.137 val macro Dice 0.8685 (6.135 h)
+17:22:04 round 70 loss 0.105 val macro Dice 0.8694 (7.168 h)
+18:23:52 round 80 loss 0.144 val macro Dice 0.8760 (8.201 h)
+19:26:08 round 90 loss 0.109 val macro Dice 0.8727 (9.236 h)
+20:11:57 time budget reached; saving state for the next session
+20:11:57 RESULT {"status": "paused", "round": 98}

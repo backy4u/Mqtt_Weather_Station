@@ -1,12 +1,11 @@
 [
  [
   {
-   "name": "s3_fedavg_iid_seed0",
+   "name": "s2_local_seed0",
    "cfg": {
     "seed": 0,
     "time_budget_h": 10.0,
-    "method": "fedavg",
-    "split": "iid"
+    "method": "local"
    }
   },
   {
