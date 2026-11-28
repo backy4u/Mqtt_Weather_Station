@@ -36,3 +36,15 @@ were not machine-checked.
   (pre-operative scans only).
 - Article 1 cohort counts (1,251 / 363 / 146 and per-hospital counts) were
   checked on the data in S0 (`research/results/s0/s0_report.json`).
+
+## Author lists (2026-11-28)
+Every reference in Articles 1-3 now names the first three authors, then
+"et al." when there are more than three. Author lists come from Crossref
+(DOIs), the arXiv API (arXiv IDs), and, for dataset records and the two
+self-citations, the providers' own pages (TCIA, OpenNeuro, KoreaScience, the
+IEEE NER 2025 programme). `fetch_reference_authors.py` produced
+`reference_authors.json`. A script check of the final documents found 224
+author lists matching their records and none out of format.
+One entry had no authors at all (Article 3, MM-PFL-ADP); it was replaced by
+the full record: M A.S., Chowdhary C.L. (2026), Scientific Reports 16:21743,
+doi:10.1038/s41598-026-49896-z (title as in the record).
