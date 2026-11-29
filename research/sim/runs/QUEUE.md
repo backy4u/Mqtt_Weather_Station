@@ -56,9 +56,9 @@ under Kaggle's 20 GB per session, so UPenn-GBM is split in two parts.
 
 | Kernel | Contents | Status |
 |---|---|---|
-| fedglio-prep-ucsf | UCSF-PDGM v5 (package 1065, 142 GB), all 501 scans | ERROR 29 Nov, no log written (session stopped from outside; disk suspected); probe fedglio-cpu-probe measuring CPU-session disk |
-| fedglio-prep-upenn-1 | UPenn-GBM NIfTI (package 604, 69 GB), scans 1-335 | done 29 Nov: 671 scans in package; 304 pre-op prepared; 31 follow-ups (_21) have no mask (images to be added in a re-run) |
-| fedglio-prep-upenn-2 | UPenn-GBM NIfTI, scans 336-671 | done 29 Nov: 307 pre-op prepared; 29 follow-ups without mask. Both parts: all 611 pre-op scans, 147 expert + 464 automatic masks (package holds 147 expert and 611 automatic mask files) |
+| fedglio-prep-ucsf | UCSF-PDGM v5 (package 1065, 142 GB), all 501 scans | ERROR 29 Nov, no log. Probe: CPU sessions have 2.5 TB disk (not the cause) but Ubuntu mirrors refused connections, which breaks the Aspera install; install now retries. Version 2 running since 08:57 UTC 29 Nov |
+| fedglio-prep-upenn-1 | UPenn-GBM NIfTI (package 604, 69 GB), scans 1-335 | done 29 Nov: 671 scans in package; 304 pre-op prepared; 31 follow-ups (_21) have no mask (images to be added in a re-run) | re-run (version 2, keeps follow-up images) running since 08:57 UTC 29 Nov |
+| fedglio-prep-upenn-2 | UPenn-GBM NIfTI, scans 336-671 | done 29 Nov: 307 pre-op prepared; 29 follow-ups without mask. Both parts: all 611 pre-op scans, 147 expert + 464 automatic masks (package holds 147 expert and 611 automatic mask files) | re-run (version 2) pending: push research/sim/kernels-equivalent with prep_tcia.py once a CPU slot is free |
 | (next) duplicate check | ds007045 vs BraTS 2021 / BraTS-Africa, UPenn vs BraTS (image matching); UCSF vs BraTS from the metadata column | after the prep kernels |
 
 On completion: check scan counts against the TCIA pages (UCSF 501, UPenn 671),

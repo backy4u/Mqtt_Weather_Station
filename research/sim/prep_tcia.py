@@ -56,9 +56,19 @@ def download(name):
         log("raw files already present, skipping download"); return
     RAW.mkdir(parents=True, exist_ok=True)
     log("installing Aspera client")
-    subprocess.run("apt-get -qq update && apt-get -qq install -y ruby-full > /dev/null", shell=True, check=True)
-    subprocess.run(["gem", "install", "--no-document", "aspera-cli"], check=True, stdout=subprocess.DEVNULL)
-    subprocess.run(["ascli", "config", "transferd", "install"], check=True)
+    # Ubuntu mirrors sometimes refuse connections inside Kaggle (seen 29 Nov), so retry with back-off
+    def retry(cmd, tries=6, **kw):
+        for t in range(tries):
+            r = subprocess.run(cmd, **kw)
+            if r.returncode == 0:
+                return
+            log(f"retry {t+1}/{tries} after failure: {cmd if isinstance(cmd, str) else ' '.join(cmd)}")
+            time.sleep(30 * (t + 1))
+        raise SystemExit(f"failed after {tries} tries: {cmd}")
+    if shutil.which("ruby") is None or shutil.which("gem") is None:
+        retry("apt-get -qq update; apt-get -qq install -y ruby-full > /dev/null", shell=True)
+    retry(["gem", "install", "--no-document", "aspera-cli"], stdout=subprocess.DEVNULL)
+    retry(["ascli", "config", "transferd", "install"])
     log("downloading", name)
     t = time.time()
     subprocess.run(["ascli", "faspex5", "packages", "receive", f"--url={PKG[name]}", f"--to-folder={RAW}"], check=True)
