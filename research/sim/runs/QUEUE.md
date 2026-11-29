@@ -43,3 +43,22 @@ test evaluation switched off), then fixed before any final run.
    wait for the reset and continue; the order of the queue does not change.
 5. Dice/HD95 from eval-only re-tests must match the original test pass;
    a mismatch is investigated before any result is reported.
+
+
+## Article 2/3 preparation on CPU sessions (no GPU quota)
+
+`research/sim/prep_tcia.py`: complete TCIA package by Aspera -> manifest of
+every file -> every scan cropped, z-scored, float16 (T1, T1-Gd, T2, FLAIR) +
+mask with raw labels; missing items listed with the reason. Output stays
+under Kaggle's 20 GB per session, so UPenn-GBM is split in two parts.
+
+| Kernel | Contents | Status |
+|---|---|---|
+| fedglio-prep-ucsf | UCSF-PDGM v5 (package 1065, 142 GB), all 501 scans | running since 04:58 UTC 29 Nov |
+| fedglio-prep-upenn-1 | UPenn-GBM NIfTI (package 604, 69 GB), scans 1-336 | running since 04:58 UTC 29 Nov |
+| fedglio-prep-upenn-2 | UPenn-GBM NIfTI, scans 337-671 | queued 04:59 UTC 29 Nov |
+| (next) duplicate check | ds007045 vs BraTS 2021 / BraTS-Africa, UPenn vs BraTS (image matching); UCSF vs BraTS from the metadata column | after the prep kernels |
+
+On completion: check scan counts against the TCIA pages (UCSF 501, UPenn 671),
+read missing_*.csv, keep manifest/cases/missing CSVs in research/data/prepared/
+(the cache stays on Kaggle as a kernel output and is used as an input source).
