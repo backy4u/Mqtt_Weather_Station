@@ -78,3 +78,9 @@ checkpoint. The 7,500-step S1 run stays in the record and is reported as the
 shorter-budget run; S1m is the centralized reference in the main comparison
 and in the 3-seed final runs. Long centralized runs now save at every
 500-step chunk and resume there in the next session.
+Resume check (CPU, 29 Nov): a 6-step centralized run paused twice mid-run
+and resumed reproduced the uninterrupted run exactly (same validation
+history, max weight difference 0.0, same test Dice), after the random-number
+state was added to the checkpoint. Launch c4 with
+`python launch.py fedglio-c4-seed0 runs/c4_seed0.json --source <c3 kernel if it left FedProx 0.1 or anything paused>`
+once c3 has finished.
