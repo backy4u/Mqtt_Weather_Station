@@ -48,3 +48,14 @@ author lists matching their records and none out of format.
 One entry had no authors at all (Article 3, MM-PFL-ADP); it was replaced by
 the full record: M A.S., Chowdhary C.L. (2026), Scientific Reports 16:21743,
 doi:10.1038/s41598-026-49896-z (title as in the record).
+
+## Evaluation metrics (29 Nov 2026)
+Article 1 test passes record, per region: Dice, HD95, normalized surface Dice
+at 1 and 2 mm (Nikolov et al. 2021, doi:10.2196/26151; recommended by Metrics
+Reloaded, Maier-Hein et al. 2024, doi:10.1038/s41592-023-02151-z), sensitivity,
+precision, and predicted and reference volume (mL). `seg_metrics` in
+research/sim/fedglio.py was checked on synthetic spheres: Dice and HD95 equal
+the earlier function exactly; a 2-voxel shift gives NSD 1.0 at 2 mm; a known
+over-segmentation gives the exact expected precision; empty cases follow the
+stated conventions. Runs tested before this change are re-tested from their
+saved state (eval_only) so every method gets the same metric set.
