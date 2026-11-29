@@ -29,6 +29,9 @@ OUT = Path(os.environ.get("PREP_OUT", "/kaggle/working"))
 RAW = Path(os.environ.get("PREP_RAW", "/tmp/tcia_raw"))
 EXPECT = {"ucsf": 501, "upenn": 671}     # scans in each package (TCIA collection pages, checked 28 Nov)
 LIMIT_GB = 19.0                          # stay under Kaggle's 20 GB output limit
+# prepare scans while the transfer runs and delete raw files as they are used;
+# set by the builder for UCSF, whose 142 GB package killed two sessions with no log
+STREAM = False
 
 PKG = {  # same package links as research/data/scripts/fetch_tcia_aspera.sh
     "ucsf": "https://faspex.cancerimagingarchive.net/aspera/faspex?context=eyJyZXNvdXJjZSI6InBhY2thZ2VzIiwidHlwZSI6ImV4dGVybmFsX2Rvd25sb2FkX3BhY2thZ2UiLCJpZCI6IjEwNjUiLCJwYXNzY29kZSI6IjYxZmRlZDkzYzYzM2JhODIxNWYwZjBjMDU2YWRiNjk3Y2IwOTM4MDIiLCJwYWNrYWdlX2lkIjoiMTA2NSIsImVtYWlsIjoiaGVscEBjYW5jZXJpbWFnaW5nYXJjaGl2ZS5uZXQifQ==",
@@ -69,6 +72,8 @@ def download(name):
         retry("apt-get -qq update; apt-get -qq install -y ruby-full > /dev/null", shell=True)
     retry(["gem", "install", "--no-document", "aspera-cli"], stdout=subprocess.DEVNULL)
     retry(["ascli", "config", "transferd", "install"])
+    if STREAM:
+        return                      # streaming mode starts the transfer itself (stream_prepare)
     log("downloading", name)
     t = time.time()
     subprocess.run(["ascli", "faspex5", "packages", "receive", f"--url={PKG[name]}", f"--to-folder={RAW}"], check=True)
@@ -149,6 +154,98 @@ def preprocess(scan_id, paths, rules, cache):
     return meta, None
 
 
+PARTIAL = (".aspx", ".partial", ".aspera-ckpt", ".asp-meta")
+
+
+def stream_prepare(name, cache, poll=20):
+    """For packages larger than the session disk (UCSF-PDGM, 142 GB): run the
+    Aspera transfer in the background and prepare each scan as soon as its four
+    sequences and mask are complete on disk, then delete that scan's raw files.
+    Every file seen is written to the manifest before it is deleted. Scans that
+    never become complete are prepared (or listed as missing) after the
+    transfer ends, exactly as in the non-streaming path."""
+    rules = SEQ_RULES[name]
+    tlog = open(OUT / f"aspera_{name}.log", "w")
+    log("downloading (streaming)", name)
+    t0 = time.time()
+    proc = subprocess.Popen(["ascli", "faspex5", "packages", "receive", f"--url={PKG[name]}", f"--to-folder={RAW}"],
+                            stdout=tlog, stderr=subprocess.STDOUT)
+    manifest, sizes, done_ids = {}, {}, set()
+    done, missing = [], []
+    need = ("T1", "T1Gd", "T2", "FLAIR")
+
+    def snapshot():
+        files, busy = {}, set()
+        for p in RAW.rglob("*"):
+            if not p.is_file():
+                continue
+            m = re.search(rules["id"], p.name)
+            if p.name.endswith(PARTIAL):
+                if m:
+                    busy.add(m.group(1))
+                continue
+            try:
+                files[p] = p.stat().st_size
+            except FileNotFoundError:
+                pass
+        return files, busy
+
+    def sweep(final=False):
+        files, busy = snapshot()
+        stable = {p: b for p, b in files.items() if final or sizes.get(p) == b}
+        sizes.clear(); sizes.update(files)
+        for p, b in stable.items():
+            manifest[str(p.relative_to(RAW))] = b
+        by = {}
+        for p in stable:
+            m = re.search(rules["id"], p.name)
+            if m and re.search(r"\.nii(\.gz)?$", p.name):
+                by.setdefault(m.group(1), []).append(p)
+        for sid, paths in sorted(by.items()):
+            if sid in done_ids:
+                continue
+            ready = all(pick(paths, rules[k]) for k in need) and any(pick(paths, pt) for pt in rules["mask"])
+            if not (final or (ready and sid not in busy)):
+                continue
+            try:
+                meta, why = preprocess(sid, paths, rules, cache)
+            except Exception as e:
+                meta, why = None, f"error: {e!r}"
+            (done.append(meta) if meta else missing.append({"scan": sid, "reason": why}))
+            done_ids.add(sid)
+            if len(done_ids) % 25 == 0:
+                gb = sum(f.stat().st_size for f in cache.iterdir()) / 2**30
+                log(f"{len(done_ids)} scans handled, cache {gb:.1f} GiB, {time.time()-t0:.0f}s")
+                if gb > LIMIT_GB:
+                    proc.kill(); raise SystemExit(f"output would exceed {LIMIT_GB} GiB; split into more parts")
+        # raw files of handled scans are no longer needed (manifested above)
+        for p in stable:
+            m = re.search(rules["id"], p.name)
+            if m and m.group(1) in done_ids:
+                p.unlink(missing_ok=True); sizes.pop(p, None)
+        raw_gb = sum(files.values()) / 2**30
+        return raw_gb
+
+    last = 0
+    while proc.poll() is None:
+        time.sleep(poll)
+        raw_gb = sweep()
+        if time.time() - last > 600:
+            log(f"transfer running {time.time()-t0:.0f}s, raw on disk {raw_gb:.1f} GiB, {len(done_ids)} scans handled")
+            last = time.time()
+    tlog.close()
+    log(f"transfer ended with code {proc.returncode} after {time.time()-t0:.0f}s")
+    if proc.returncode != 0:
+        raise SystemExit("Aspera transfer failed; see aspera log")
+    for z in list(RAW.rglob("*.zip")) + list(RAW.rglob("*.tar*")):
+        log("unpacking", z.name); shutil.unpack_archive(str(z), str(z.parent)); z.unlink()
+    sweep(final=True)
+    with open(OUT / f"manifest_{name}.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["path", "bytes"]); w.writerows(sorted(manifest.items()))
+    log(f"manifest: {len(manifest)} files, {sum(manifest.values())/2**30:.1f} GiB")
+    return done, missing
+
+
 def main():
     name, part = DATASET, PART
     i, n = (int(x) for x in part.split("/"))
@@ -156,6 +253,14 @@ def main():
     cache = OUT / "cache"; cache.mkdir(exist_ok=True)
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "nibabel"], check=True)
     download(name)
+    if STREAM:
+        assert part == "1/1", "streaming mode prepares the whole package in one session"
+        done, missing = stream_prepare(name, cache)
+        n_scans = len(done) + len(missing)
+        log(f"{n_scans} scans found in the package (expected {EXPECT[name]})")
+        if n_scans != EXPECT[name]:
+            log("WARNING: scan count differs from the TCIA collection page; see manifest and missing file")
+        return write_tables(name, i, n, done, missing, cache)
     files = write_manifest(name)
     scans = group_scans(name, files)
     log(f"{len(scans)} scans found in the package (expected {EXPECT[name]})")
@@ -176,6 +281,10 @@ def main():
             log(f"{k}/{len(mine)} prepared, cache {gb:.1f} GiB")
             if gb > LIMIT_GB:
                 raise SystemExit(f"output would exceed {LIMIT_GB} GiB; split into more parts")
+    return write_tables(name, i, n, done, missing, cache)
+
+
+def write_tables(name, i, n, done, missing, cache):
     keys = sorted({k for m in done for k in m})
     with open(OUT / f"cases_{name}_{i}of{n}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(done)
