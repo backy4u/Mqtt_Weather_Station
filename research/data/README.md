@@ -61,6 +61,17 @@ used) and the list of scans that could not be prepared (empty for both).
 
 Raw label sets: UCSF [0,1,2,4] 397, [0,2] 71, [0,2,4] 29, [0,1,2] 4; UPenn
 (scans with a mask) [0,1,2,4] 604, [0,1,2] 4, [0,2] 2, [0,2,4] 1. Note: the
-UPenn package holds 147 expert-corrected mask files, not the 232 listed in the
-row above from the collection description; the prepared data uses what the
-package contains.
+UPenn NIfTI package holds 147 expert-corrected mask files
+(`images_segm/`), all of them listed as available in
+`UPENN-GBM_data_availability.csv`. That file lists 232 scans with a corrected
+segmentation; the other 85 are not in the package (checked file by file on
+29 Nov). Those 85 scans use the automatic mask, and `mask_kind` in the cases
+CSVs says which mask each scan used.
+
+**UCSF-PDGM overlap with BraTS 2021 (from the metadata).** 298 of the 501
+UCSF scans carry a `BraTS21 ID` (262 in the BraTS 2021 segmentation training
+cohort, 36 in validation; 247 and 36 in the MGMT cohorts), including 5 of the
+6 follow-up scans. The mapping is in `prepared/duplicates_ucsf_brats2021.csv`.
+Article 1 trains on BraTS 2021 training data, so any Article 2/3 model that
+starts from the Article 1 encoder must keep these patients out of its test
+sets or report the overlap.
