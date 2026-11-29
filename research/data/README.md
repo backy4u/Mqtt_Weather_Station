@@ -47,3 +47,20 @@ Kaggle copies that are **not** complete and must not be used:
 
 BraTS 2021 training, UCSF-PDGM, UPenn-GBM and BraTS-Africa: CC BY 4.0 (cite the
 dataset papers). TCGA clinical data: NCI GDC open access. EGD: data use agreement.
+
+## Prepared Article 2/3 data (Kaggle CPU sessions, 29 Nov 2026)
+
+`prepared/` holds the manifest (every file in the TCIA package), one row per
+prepared scan (files used, shape, spacing, raw labels, voxel counts, mask
+used) and the list of scans that could not be prepared (empty for both).
+
+| Collection | Package | Scans found / expected | Prepared | Masks |
+|---|---|---|---|---|
+| UCSF-PDGM v5 | 1065, 12,030 files, 142.3 GiB | 501 / 501 (495 patients, 6 follow-ups) | 501 | 501 provided |
+| UPenn-GBM | 604, 10,647 files, 69.2 GiB | 671 / 671 (630 patients) | 671 | 147 expert-corrected, 464 automatic, 60 follow-ups without mask (images kept) |
+
+Raw label sets: UCSF [0,1,2,4] 397, [0,2] 71, [0,2,4] 29, [0,1,2] 4; UPenn
+(scans with a mask) [0,1,2,4] 604, [0,1,2] 4, [0,2] 2, [0,2,4] 1. Note: the
+UPenn package holds 147 expert-corrected mask files, not the 232 listed in the
+row above from the collection description; the prepared data uses what the
+package contains.

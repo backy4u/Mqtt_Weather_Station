@@ -57,9 +57,9 @@ under Kaggle's 20 GB per session, so UPenn-GBM is split in two parts.
 
 | Kernel | Contents | Status |
 |---|---|---|
-| fedglio-prep-ucsf | UCSF-PDGM v5 (package 1065, 142 GB), all 501 scans | versions 1 and 2 ended in ERROR with an empty log (the session was killed, most likely by disk use while holding the whole 142 GB package; UPenn's 69 GB package worked). Version 3 (29 Nov 14:50 UTC) streams: each scan is prepared as soon as its four sequences and mask are on disk, its raw files are recorded in the manifest and deleted; tested locally with a simulated transfer. Running |
+| fedglio-prep-ucsf | UCSF-PDGM v5 (package 1065, 142 GB), all 501 scans | version 3 (streaming) done 29 Nov 15:18 UTC: manifest 12,030 files, 142.3 GiB; 501 scans found (expected 501), 501 prepared, 0 missing; 495 patients (6 follow-up scans); every scan has the provided tumour mask; raw labels [0,1,2,4] 397, [0,2] 71, [0,2,4] 29, [0,1,2] 4; cache 14.4 GiB. CSVs in research/data/prepared |
 | fedglio-prep-upenn-1 | UPenn-GBM NIfTI (package 604, 69 GB), scans 1-335 | version 2 done 29 Nov: 671 scans in package (expected 671); 335 prepared, 0 not prepared: 117 expert mask, 187 automatic mask, 31 follow-ups (_21) images only (no mask in the package); cache 9.1 GiB. CSVs in research/data/prepared |
-| fedglio-prep-upenn-2 | UPenn-GBM NIfTI, scans 336-671 | version 1 done 29 Nov: 307 pre-op prepared (30 expert, 277 automatic); follow-ups not stored. Version 2 (keeps follow-up images) running since 14:50 UTC 29 Nov |
+| fedglio-prep-upenn-2 | UPenn-GBM NIfTI, scans 336-671 | version 2 done 29 Nov: 336 prepared, 0 missing. Both parts: 671/671 scans of 630 patients; 611 pre-op scans (147 expert mask, 464 automatic), 60 follow-ups images only (no mask in package); manifest identical in both sessions |
 | (next) duplicate check | ds007045 vs BraTS 2021 / BraTS-Africa, UPenn vs BraTS (image matching); UCSF vs BraTS from the metadata column | after the prep kernels |
 
 On completion: check scan counts against the TCIA pages (UCSF 501, UPenn 671),
