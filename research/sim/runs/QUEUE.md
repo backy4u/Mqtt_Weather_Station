@@ -28,7 +28,7 @@ test evaluation switched off), then fixed before any final run.
 
 
 | 5 | fedglio-c3-seed0 | c3_seed0.json | GPU0: finish S2 local (H15-H17 + test), FedProx 0.001, eval-only S3 real, eval-only S1. GPU1: Ditto 0.1, FedProx 0.01, eval-only S3 IID, Ditto 1.0 | rebuilt 09:15 UTC 29 Nov; REFUSED (weekly GPU quota of 30 h used up); relaunch at each check until accepted (--source backy4u/fedglio-c2-seed0 backy4u/fedglio-c1-seed0 backy4u/fedglio-s1s2-seed0). When several sources hold a run's state.pt, run_kernel.py now resumes from the most advanced one |
-| 6 | fedglio-c4-seed0 | written after c3 | FedProx 0.1 (not started), plus whatever c3 leaves paused | after c3 |
+| 6 | fedglio-c4-seed0 | c4_seed0.json | GPU0: S1m centralized with the federated step budget (60,000 steps, about 13 h, needs two sessions); GPU1: FedProx 0.1 search | after c3 |
 
 ## Completion rules (agreed 29 Nov: complete every run; waiting for the GPU quota is fine)
 
@@ -65,3 +65,16 @@ under Kaggle's 20 GB per session, so UPenn-GBM is split in two parts.
 On completion: check scan counts against the TCIA pages (UCSF 501, UPenn 671),
 read missing_*.csv, keep manifest/cases/missing CSVs in research/data/prepared/
 (the cache stays on Kaggle as a kernel output and is used as an input source).
+
+## Centralized reference: step-matched (decided 29 Nov)
+
+Federated papers compare against a centralized model trained on the pooled
+data with the same training budget and validation-based checkpoint
+selection, so that the comparison is not confounded by under-training. FedAvg
+gets 150 rounds x 8 clients x 50 local steps = 60,000 optimizer steps, so the
+centralized reference (S1m) gets 60,000 steps at the same batch size, learning
+rate schedule (cosine over the run), validation every 500 steps and best
+checkpoint. The 7,500-step S1 run stays in the record and is reported as the
+shorter-budget run; S1m is the centralized reference in the main comparison
+and in the 3-seed final runs. Long centralized runs now save at every
+500-step chunk and resume there in the next session.

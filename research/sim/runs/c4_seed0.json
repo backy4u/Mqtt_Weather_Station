@@ -1,0 +1,26 @@
+[
+ [
+  {
+   "name": "s1m_centralized_matched_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "method": "centralized",
+    "central_steps": 60000
+   }
+  }
+ ],
+ [
+  {
+   "name": "s4search_fedprox_mu0.1",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 50,
+    "test": false,
+    "method": "fedprox",
+    "mu": 0.1
+   }
+  }
+ ]
+]

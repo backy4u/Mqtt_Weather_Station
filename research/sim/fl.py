@@ -310,7 +310,8 @@ class Sim:
     # ------------------------------------------------------------ state
     def state(self):
         return {"cfg": self.cfg, "round": self.round, "glob": self.glob, "personal": self.personal,
-                "scaf_c": self.scaf_c, "scaf_ck": self.scaf_ck, "history": self.history, "best": self.best}
+                "scaf_c": self.scaf_c, "scaf_ck": self.scaf_ck, "history": self.history, "best": self.best,
+                "partial": getattr(self, "partial", None)}
 
     def save(self):
         import torch
@@ -321,6 +322,7 @@ class Sim:
         s = torch.load(path, map_location=self.dev, weights_only=False)
         for k in ("round", "glob", "personal", "scaf_c", "scaf_ck", "history", "best"):
             setattr(self, k, s[k])
+        self.partial = s.get("partial")
         self.log(f"resumed at round {self.round}")
 
 
@@ -412,8 +414,17 @@ def run_nonfed(sim, cfg, out, log):
         import torch
         torch.manual_seed(cfg["seed"])
         m = sim.new_model(); sim.model = m
-        chunk = 500; best = (-1, None); t = time.time()
-        for s0 in range(0, steps, chunk):
+        chunk = cfg.get("chunk", 500); best = (-1, None); t = time.time(); start = 0
+        part = getattr(sim, "partial", None)
+        if part and part["who"] == h:
+            # resume a long run (e.g. step-matched centralized) at the chunk boundary where it stopped;
+            # the optimizer is re-created every chunk anyway and each chunk's data seed depends on s0 only
+            sim.put(m, part["weights"]); best = part["best"]; start = part["next"]
+            log(f"{method} {h}: resumed at step {start}/{steps}")
+        for s0 in range(start, steps, chunk):
+            if s0 > start and time.time() - sim.t0 > cfg["time_budget_h"] * 3600:
+                sim.partial = {"who": h, "next": s0, "weights": sim.get(m), "best": best}
+                log(f"time budget reached at step {s0}/{steps}; saving"); sim.save(); return {"status": "paused"}
             n = min(chunk, steps - s0)
             lr = cfg["lr"] * 0.5 * (1 + math.cos(math.pi * s0 / steps))
             loss, _ = sim.train_steps(m, cases, n, lr, seed=dhash(cfg["seed"], h, s0))
@@ -436,6 +447,7 @@ def run_nonfed(sim, cfg, out, log):
                 best = (v, sim.get(m))
             log(f"{method} {h}: step {s0+n}/{steps} loss {loss:.3f} val {v:.4f} ({time.time()-t:.0f}s)")
         sim.personal[h] = best[1]
+        sim.partial = None
         sim.save()
     # evaluation: each hospital with its own model (local) / the pooled model (centralized)
     if cfg["test"]:

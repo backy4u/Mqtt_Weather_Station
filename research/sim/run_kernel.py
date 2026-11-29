@@ -59,7 +59,7 @@ def main():
                 import torch
                 def progress(p):
                     st = torch.load(p, map_location="cpu", weights_only=False)
-                    return (st.get("round", 0), len(st.get("personal") or {}), len(st.get("history") or []))
+                    return (st.get("round", 0), len(st.get("personal") or {}), (st.get("partial") or {}).get("next", 0), len(st.get("history") or []))
                 prog = {p: progress(p) for p in cands}
                 log("several states found:", {p: v for p, v in prog.items()})
                 resume = max(cands, key=lambda p: prog[p])
