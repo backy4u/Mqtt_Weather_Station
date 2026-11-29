@@ -1,6 +1,14 @@
 [
  [
   {
+   "name": "s2_local_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "method": "local"
+   }
+  },
+  {
    "name": "s4search_fedprox_mu0.001",
    "cfg": {
     "seed": 0,
@@ -31,6 +39,17 @@
  ],
  [
   {
+   "name": "s4search_ditto_lam0.1",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 50,
+    "test": false,
+    "method": "ditto",
+    "lam": 0.1
+   }
+  },
+  {
    "name": "s4search_fedprox_mu0.01",
    "cfg": {
     "seed": 0,
@@ -48,6 +67,17 @@
     "eval_only": true,
     "method": "fedavg",
     "split": "iid"
+   }
+  },
+  {
+   "name": "s4search_ditto_lam1.0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 50,
+    "test": false,
+    "method": "ditto",
+    "lam": 1.0
    }
   }
  ]

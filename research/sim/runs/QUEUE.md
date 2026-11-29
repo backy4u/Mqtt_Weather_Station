@@ -10,7 +10,7 @@ session (that session lists the previous kernel in --source).
 | 1 | fedglio-s1s2-seed0 | s1s2_seed0.json | S1 centralized, S2 local (seed 0) | done 28 Nov: S1 finished with test results; S2 paused after H10 (H11-H17 left) |
 | 2 | fedglio-s3-seed0 | s3_seed0.json | S3 FedAvg real split, FedAvg IID split | done 20:12 UTC 28 Nov: paused at round 98 (real) and 85 (IID), state saved |
 | 3 | fedglio-c1-seed0 | c1_seed0.json | finish S3 FedAvg real and IID; then FedProx mu 0.001 / 0.01 search | done 29 Nov: S3 real and IID complete (150 rounds, tested); FedProx 0.001 paused at round 29, 0.01 at round 10 |
-| 4 | fedglio-c2-seed0 | c2_seed0.json | finish S2 local; FedProx mu 0.1; Ditto lambda 0.1 / 1.0 search | running since 21:55 UTC 28 Nov (--source backy4u/fedglio-s1s2-seed0) |
+| 4 | fedglio-c2-seed0 | c2_seed0.json | finish S2 local; FedProx mu 0.1; Ditto lambda 0.1 / 1.0 search | done 09:00 UTC 29 Nov: S2 trained H11-H14 then stopped with an error at H15 (H15-H17 have no validation patients; fixed 29 Nov, final weights kept for those three, listed in DEVIATIONS); Ditto 0.1 paused at round 44 (val 0.8609 at round 40); FedProx 0.1 and Ditto 1.0 not started (GPU 0 stopped by the error, GPU 1 out of time) |
 | 5-7 | fedglio-search-a/b/c | search_*.json | proposed method: rank 4/8/16 x tau 0.5/1/2 (50 rounds, seed 0) | queued |
 | 8+ | final runs | written after the search | 9 methods x 3 seeds at 150 rounds, chosen settings | after search |
 
@@ -27,7 +27,8 @@ Hyperparameters are chosen on validation macro Dice only (search runs have
 test evaluation switched off), then fixed before any final run.
 
 
-| 5 | fedglio-c3-seed0 | c3_seed0.json | continue FedProx 0.001 / 0.01 search; eval-only re-tests of S3 real, S3 IID, S1 | REFUSED 08:50 UTC 29 Nov: weekly GPU quota (30 h) used up; relaunch at each check until accepted (--source backy4u/fedglio-c1-seed0 backy4u/fedglio-s1s2-seed0) |
+| 5 | fedglio-c3-seed0 | c3_seed0.json | GPU0: finish S2 local (H15-H17 + test), FedProx 0.001, eval-only S3 real, eval-only S1. GPU1: Ditto 0.1, FedProx 0.01, eval-only S3 IID, Ditto 1.0 | rebuilt 09:15 UTC 29 Nov; REFUSED (weekly GPU quota of 30 h used up); relaunch at each check until accepted (--source backy4u/fedglio-c2-seed0 backy4u/fedglio-c1-seed0 backy4u/fedglio-s1s2-seed0). When several sources hold a run's state.pt, run_kernel.py now resumes from the most advanced one |
+| 6 | fedglio-c4-seed0 | written after c3 | FedProx 0.1 (not started), plus whatever c3 leaves paused | after c3 |
 
 ## Completion rules (agreed 29 Nov: complete every run; waiting for the GPU quota is fine)
 

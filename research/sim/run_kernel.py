@@ -53,8 +53,18 @@ def main():
             if left_h < 0.25:
                 log("no session time left; not started"); continue
             resume = None
-            for p in glob.glob(f"/kaggle/input/**/{spec['name']}/state.pt", recursive=True):
-                resume = p
+            cands = sorted(glob.glob(f"/kaggle/input/**/{spec['name']}/state.pt", recursive=True))
+            if len(cands) > 1:
+                # several source kernels hold this run: take the most advanced state (rounds, then history length)
+                import torch
+                def progress(p):
+                    st = torch.load(p, map_location="cpu", weights_only=False)
+                    return (st.get("round", 0), len(st.get("personal") or {}), len(st.get("history") or []))
+                prog = {p: progress(p) for p in cands}
+                log("several states found:", {p: v for p, v in prog.items()})
+                resume = max(cands, key=lambda p: prog[p])
+            elif cands:
+                resume = cands[0]
             if resume:
                 log("resume from", resume)
             res = run(cfg, rows, out, log, resume=resume)

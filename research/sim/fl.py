@@ -24,6 +24,7 @@ DEVIATIONS = [
     "SCAFFOLD control-variate correction is added to the gradient before the AdamW step (shared optimizer across methods).",
     "Validation during training: every 10 rounds on up to 5 validation patients per hospital, without TTA.",
     "Normalized surface Dice uses a voxel-surface approximation (boundary voxels and Euclidean distance transforms), not a mesh surface.",
+    "Local-only baseline: H15-H17 have no validation patients under the 70/15/15 split, so their local models keep the final weights (no checkpoint selection).",
 ]
 
 def dhash(*a):
@@ -426,6 +427,11 @@ def run_nonfed(sim, cfg, out, log):
                     vres.append({"hospital": hh, "dice_ET": mm["ET"][0], "dice_TC": mm["TC"][0], "dice_WT": mm["WT"][0]})
             v = Sim.summarize(vres)["macro_dice"]
             hist.append({"who": h, "step": s0 + n, "loss": loss, "val": v})
+            if v is None:
+                # hospital has no validation patients (H15-H17): no checkpoint selection, keep the final weights
+                best = (-1, sim.get(m))
+                log(f"{method} {h}: step {s0+n}/{steps} loss {loss:.3f} val n/a, no validation patients ({time.time()-t:.0f}s)")
+                continue
             if v > best[0]:
                 best = (v, sim.get(m))
             log(f"{method} {h}: step {s0+n}/{steps} loss {loss:.3f} val {v:.4f} ({time.time()-t:.0f}s)")
