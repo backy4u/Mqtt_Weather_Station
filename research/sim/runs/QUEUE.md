@@ -25,3 +25,21 @@ re-runs the same test pass:
 
 Hyperparameters are chosen on validation macro Dice only (search runs have
 test evaluation switched off), then fixed before any final run.
+
+
+## Completion rules (agreed 29 Nov: complete every run; waiting for the GPU quota is fine)
+
+1. A run is complete only when its log ends with `RESULT {"status": "done"...}`
+   and, for test runs, `test_per_patient.csv` has all 396 federation patients
+   (+146 BraTS-Africa for single-model methods). Search runs (test off) are
+   complete at round 50.
+2. Any run that ended `paused` (session time limit) is continued in the next
+   session with `--source` set to the most recent kernel holding its state.pt.
+   No run is dropped or shortened.
+3. If a session ends with an error, read its log. A code error is fixed and
+   the run relaunched from its last state.pt. A Kaggle quota or availability
+   error is not a failure: relaunch the same session at the next check.
+4. At most 2 sessions run at once. When the weekly GPU quota is used up,
+   wait for the reset and continue; the order of the queue does not change.
+5. Dice/HD95 from eval-only re-tests must match the original test pass;
+   a mismatch is investigated before any result is reported.
