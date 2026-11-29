@@ -420,10 +420,21 @@ def run_nonfed(sim, cfg, out, log):
             # resume a long run (e.g. step-matched centralized) at the chunk boundary where it stopped;
             # the optimizer is re-created every chunk anyway and each chunk's data seed depends on s0 only
             sim.put(m, part["weights"]); best = part["best"]; start = part["next"]
+            rng = part.get("rng") or {}
+            if "torch" in rng:
+                torch.set_rng_state(rng["torch"])
+            if rng.get("cuda") is not None and torch.cuda.is_available():
+                torch.cuda.set_rng_state_all(rng["cuda"])
+            if "numpy" in rng:
+                np.random.set_state(rng["numpy"])
             log(f"{method} {h}: resumed at step {start}/{steps}")
         for s0 in range(start, steps, chunk):
             if s0 > start and time.time() - sim.t0 > cfg["time_budget_h"] * 3600:
-                sim.partial = {"who": h, "next": s0, "weights": sim.get(m), "best": best}
+                # random state too (augmentation draws from the global generators), so a resumed run
+                # continues exactly as an uninterrupted one would
+                sim.partial = {"who": h, "next": s0, "weights": sim.get(m), "best": best,
+                               "rng": {"torch": torch.get_rng_state(), "numpy": np.random.get_state(),
+                                       "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None}}
                 log(f"time budget reached at step {s0}/{steps}; saving"); sim.save(); return {"status": "paused"}
             n = min(chunk, steps - s0)
             lr = cfg["lr"] * 0.5 * (1 + math.cos(math.pi * s0 / steps))
