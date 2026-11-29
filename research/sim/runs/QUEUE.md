@@ -9,7 +9,7 @@ session (that session lists the previous kernel in --source).
 |---|---|---|---|---|
 | 1 | fedglio-s1s2-seed0 | s1s2_seed0.json | S1 centralized, S2 local (seed 0) | done 28 Nov: S1 finished with test results; S2 paused after H10 (H11-H17 left) |
 | 2 | fedglio-s3-seed0 | s3_seed0.json | S3 FedAvg real split, FedAvg IID split | done 20:12 UTC 28 Nov: paused at round 98 (real) and 85 (IID), state saved |
-| 3 | fedglio-c1-seed0 | c1_seed0.json | finish S3 FedAvg real and IID; then FedProx mu 0.001 / 0.01 search | running since 20:33 UTC 28 Nov |
+| 3 | fedglio-c1-seed0 | c1_seed0.json | finish S3 FedAvg real and IID; then FedProx mu 0.001 / 0.01 search | done 29 Nov: S3 real and IID complete (150 rounds, tested); FedProx 0.001 paused at round 29, 0.01 at round 10 |
 | 4 | fedglio-c2-seed0 | c2_seed0.json | finish S2 local; FedProx mu 0.1; Ditto lambda 0.1 / 1.0 search | running since 21:55 UTC 28 Nov (--source backy4u/fedglio-s1s2-seed0) |
 | 5-7 | fedglio-search-a/b/c | search_*.json | proposed method: rank 4/8/16 x tau 0.5/1/2 (50 rounds, seed 0) | queued |
 | 8+ | final runs | written after the search | 9 methods x 3 seeds at 150 rounds, chosen settings | after search |
@@ -26,6 +26,8 @@ re-runs the same test pass:
 Hyperparameters are chosen on validation macro Dice only (search runs have
 test evaluation switched off), then fixed before any final run.
 
+
+| 5 | fedglio-c3-seed0 | c3_seed0.json | continue FedProx 0.001 / 0.01 search; eval-only re-tests of S3 real, S3 IID, S1 | REFUSED 08:50 UTC 29 Nov: weekly GPU quota (30 h) used up; relaunch at each check until accepted (--source backy4u/fedglio-c1-seed0 backy4u/fedglio-s1s2-seed0) |
 
 ## Completion rules (agreed 29 Nov: complete every run; waiting for the GPU quota is fine)
 
@@ -54,9 +56,9 @@ under Kaggle's 20 GB per session, so UPenn-GBM is split in two parts.
 
 | Kernel | Contents | Status |
 |---|---|---|
-| fedglio-prep-ucsf | UCSF-PDGM v5 (package 1065, 142 GB), all 501 scans | running since 04:58 UTC 29 Nov |
-| fedglio-prep-upenn-1 | UPenn-GBM NIfTI (package 604, 69 GB), scans 1-336 | running since 04:58 UTC 29 Nov |
-| fedglio-prep-upenn-2 | UPenn-GBM NIfTI, scans 337-671 | queued 04:59 UTC 29 Nov |
+| fedglio-prep-ucsf | UCSF-PDGM v5 (package 1065, 142 GB), all 501 scans | ERROR 29 Nov, no log written (session stopped from outside; disk suspected); probe fedglio-cpu-probe measuring CPU-session disk |
+| fedglio-prep-upenn-1 | UPenn-GBM NIfTI (package 604, 69 GB), scans 1-335 | done 29 Nov: 671 scans in package; 304 pre-op prepared; 31 follow-ups (_21) have no mask (images to be added in a re-run) |
+| fedglio-prep-upenn-2 | UPenn-GBM NIfTI, scans 336-671 | done 29 Nov: 307 pre-op prepared; 29 follow-ups without mask. Both parts: all 611 pre-op scans, 147 expert + 464 automatic masks (package holds 147 expert and 611 automatic mask files) |
 | (next) duplicate check | ds007045 vs BraTS 2021 / BraTS-Africa, UPenn vs BraTS (image matching); UCSF vs BraTS from the metadata column | after the prep kernels |
 
 On completion: check scan counts against the TCIA pages (UCSF 501, UPenn 671),

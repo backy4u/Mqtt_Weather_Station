@@ -105,16 +105,19 @@ def preprocess(scan_id, paths, rules, cache):
         if mask is not None:
             mask_kind = ["expert", "automatic"][i] if len(rules["mask"]) > 1 else "provided"
             break
-    if absent or mask is None:
+    if absent:
         return None, "missing " + ", ".join(absent + ([] if mask else ["mask"]))
+    if mask is None:
+        mask_kind = "none"        # images are kept; the scan has no tumour mask in the package
     imgs = [nib.load(str(files[s])) for s in ("T1", "T1Gd", "T2", "FLAIR")]
     shapes = {tuple(i.shape[:3]) for i in imgs}
-    lab_img = nib.load(str(mask))
-    if len(shapes) != 1 or tuple(lab_img.shape[:3]) not in shapes:
-        return None, f"shape mismatch {sorted(shapes)} mask {lab_img.shape}"
+    lab_img = nib.load(str(mask)) if mask is not None else None
+    if len(shapes) != 1 or (lab_img is not None and tuple(lab_img.shape[:3]) not in shapes):
+        return None, f"shape mismatch {sorted(shapes)} mask {None if lab_img is None else lab_img.shape}"
     vols = [np.asarray(i.dataobj, dtype=np.float32) for i in imgs]
-    lab = np.rint(np.asarray(lab_img.dataobj)).astype(np.int16)
-    raw_labels = sorted(int(v) for v in np.unique(lab))
+    lab = (np.rint(np.asarray(lab_img.dataobj)).astype(np.int16) if lab_img is not None
+           else np.zeros(vols[0].shape, np.int16))
+    raw_labels = sorted(int(v) for v in np.unique(lab)) if lab_img is not None else []
     brain = np.zeros(vols[0].shape, bool)
     for v in vols:
         brain |= v != 0
@@ -126,11 +129,12 @@ def preprocess(scan_id, paths, rules, cache):
         out[c] = np.where(bm, (v - x.mean()) / (x.std() + 1e-8), 0).astype(np.float16)
     lab = lab[sl]
     np.save(cache / f"{scan_id}_img.npy", out)
-    np.save(cache / f"{scan_id}_lab.npy", lab.astype(np.uint8))
+    if mask is not None:
+        np.save(cache / f"{scan_id}_lab.npy", lab.astype(np.uint8))
     meta = {"scan": scan_id, "shape": list(lab.shape), "spacing": [float(z) for z in imgs[0].header.get_zooms()[:3]],
             "raw_labels": raw_labels, "mask_kind": mask_kind,
-            **{f"vox_{l}": int((lab == l).sum()) for l in raw_labels if l},
-            **{f"file_{s}": str(f.relative_to(RAW)) for s, f in files.items()}, "file_mask": str(mask.relative_to(RAW))}
+            **({f"vox_{l}": int((lab == l).sum()) for l in raw_labels if l} if mask is not None else {}),
+            **{f"file_{s}": str(f.relative_to(RAW)) for s, f in files.items()}, "file_mask": str(mask.relative_to(RAW)) if mask is not None else ""}
     (cache / f"{scan_id}.json").write_text(json.dumps(meta))
     return meta, None
 
