@@ -14,5 +14,14 @@ session (that session lists the previous kernel in --source).
 | 5-7 | fedglio-search-a/b/c | search_*.json | proposed method: rank 4/8/16 x tau 0.5/1/2 (50 rounds, seed 0) | queued |
 | 8+ | final runs | written after the search | 9 methods x 3 seeds at 150 rounds, chosen settings | after search |
 
+**Full metric set (added 29 Nov).** Test passes now record, per region, Dice,
+HD95, surface Dice at 1 and 2 mm, sensitivity, precision and predicted and
+reference volume. Runs tested before this change (S1; and S2, S3 if their test
+passes ran with the older code inside c1/c2) are re-evaluated from their saved
+state with `"eval_only": true`, which reloads the same best checkpoint and
+re-runs the same test pass:
+`python launch.py fedglio-eval-s1 runs/eval_s1.json --source backy4u/fedglio-s1s2-seed0`
+(about 1 GPU-hour per run; Dice and HD95 must reproduce the earlier values).
+
 Hyperparameters are chosen on validation macro Dice only (search runs have
 test evaluation switched off), then fixed before any final run.

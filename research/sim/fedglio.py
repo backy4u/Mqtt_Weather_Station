@@ -418,5 +418,47 @@ def dice_hd95(pred, ref, spacing=(1.0, 1.0, 1.0)):
     return out
 
 
+def seg_metrics(pred, ref, spacing=(1.0, 1.0, 1.0)):
+    """Full per-region metric set for the test pass (Metrics Reloaded /
+    BraTS practice). For each of ET, TC, WT:
+      dice, hd95 (mm), nsd1 and nsd2 (normalized surface Dice at 1 and 2 mm,
+      Nikolov et al. 2021; voxel-surface approximation), sens (recall),
+      prec (precision), volp and volr (predicted and reference volume, mL).
+    Empty conventions: both empty -> dice 1, hd95 0, nsd 1, sens/prec
+    undefined (NaN); one empty -> dice 0, hd95 373 mm, nsd 0, and sens or prec
+    0 where defined, NaN where its denominator is 0."""
+    from scipy import ndimage
+    nan = float("nan"); vox_ml = float(np.prod(spacing)) / 1000.0
+    out = {}
+    for k, name in enumerate(("ET", "TC", "WT")):
+        p, r = pred[k].astype(bool), ref[k].astype(bool)
+        tp, np_, nr = int((p & r).sum()), int(p.sum()), int(r.sum())
+        m = {"volp": np_ * vox_ml, "volr": nr * vox_ml,
+             "sens": tp / nr if nr else nan, "prec": tp / np_ if np_ else nan}
+        if not np_ and not nr:
+            m.update(dice=1.0, hd95=0.0, nsd1=1.0, nsd2=1.0)
+        elif not np_ or not nr:
+            m.update(dice=0.0, hd95=373.0, nsd1=0.0, nsd2=0.0)
+        else:
+            sp = p ^ ndimage.binary_erosion(p); sr = r ^ ndimage.binary_erosion(r)
+            d_p2r = ndimage.distance_transform_edt(~sr, sampling=spacing)[sp]
+            d_r2p = ndimage.distance_transform_edt(~sp, sampling=spacing)[sr]
+            m["dice"] = 2 * tp / (np_ + nr)
+            m["hd95"] = float(max(np.percentile(d_p2r, 95), np.percentile(d_r2p, 95)))
+            for tau, key in ((1.0, "nsd1"), (2.0, "nsd2")):
+                m[key] = float(((d_p2r <= tau).sum() + (d_r2p <= tau).sum()) / (len(d_p2r) + len(d_r2p)))
+        out[name] = m
+    return out
+
+
+def metric_row(hospital, case, mm):
+    """Flatten seg_metrics output to one CSV row (dice_ET, hd95_ET, ...)."""
+    row = {"hospital": hospital, "case": case}
+    for key in ("dice", "hd95", "nsd1", "nsd2", "sens", "prec", "volp", "volr"):
+        for reg in ("ET", "TC", "WT"):
+            row[f"{key}_{reg}"] = mm[reg][key]
+    return row
+
+
 def ref_regions(lab):
     return np.stack([lab == 3, (lab == 1) | (lab == 3), lab > 0])

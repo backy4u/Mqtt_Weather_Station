@@ -4,9 +4,9 @@ Test patients per method: 396 (identical across methods). Macro Dice = mean over
 
 ## Main table
 
-| Method | Seeds | Macro Dice [95% CI] | ET | TC | WT | Worst hospital | HD95 ET/TC/WT | Unseen Africa | Hospitals > local |
-|---|---|---|---|---|---|---|---|---|---|
-| Centralized (pooled) | 1 | 0.901 [0.883, 0.915] | 0.858 | 0.911 | 0.933 | H04 0.722 | 2.5/2.3/2.8 | 0.809 | – |
+| Method | Seeds | Macro Dice [95% CI] | ET | TC | WT | Worst hospital (≥ 10 test) | Worst, any size | HD95 ET/TC/WT | Unseen Africa | Hospitals > local |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Centralized (pooled) | 1 | 0.901 [0.884, 0.916] | 0.858 | 0.911 | 0.933 | H11 0.861 | H04 0.722 | 2.5/2.3/2.8 | 0.809 | – |
 
 ## Dice per hospital
 
@@ -29,3 +29,11 @@ Test patients per method: 396 (identical across methods). Macro Dice = mean over
 | H15 | 1 | 0.972 |
 | H16 | 1 | 0.915 |
 | H17 | 1 | 0.949 |
+
+## Secondary metrics, fairness and cost
+
+Surface Dice (NSD) at 1 and 2 mm, sensitivity and precision: macro over hospitals, mean of ET/TC/WT; sensitivity and precision skip patients where they are undefined (empty reference or prediction). Volume error: median absolute difference in mL over federation patients. Spread: SD and best-minus-worst of hospital Dice. Cost: first round reaching 95% of the final validation macro Dice, and MB sent per client per round. – = not available for that run (older test files hold Dice and HD95 only until re-evaluated).
+
+| Method | NSD 1 mm | NSD 2 mm | Sensitivity | Precision | Vol. error ET/TC/WT (mL) | Hospital SD | Best − worst | Rounds to 95% of final val. | MB/round/client |
+|---|---|---|---|---|---|---|---|---|---|
+| Centralized (pooled) | – | – | – | – | –/–/– | 0.063 | 0.250 | – | – |

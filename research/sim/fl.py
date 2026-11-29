@@ -23,6 +23,7 @@ DEVIATIONS = [
     "Patch sampling: 1/3 of patches centred on tumour (nnU-Net style); Article 1 did not specify.",
     "SCAFFOLD control-variate correction is added to the gradient before the AdamW step (shared optimizer across methods).",
     "Validation during training: every 10 rounds on up to 5 validation patients per hospital, without TTA.",
+    "Normalized surface Dice uses a voxel-surface approximation (boundary voxels and Euclidean distance transforms), not a mesh surface.",
 ]
 
 def dhash(*a):
@@ -288,9 +289,12 @@ class Sim:
                 cur = h
             img = np.load(CACHE / f"{c}_img.npy"); lab = np.load(CACHE / f"{c}_lab.npy")
             pred = predict(self.model, img, self.cfg["patch"], tta=tta)
-            m = dice_hd95(pred, ref_regions(lab))
-            res.append({"hospital": h, "case": c, **{f"dice_{k}": v[0] for k, v in m.items()},
-                        **{f"hd95_{k}": v[1] for k, v in m.items()}})
+            if part == "test":
+                res.append(metric_row(h, c, seg_metrics(pred, ref_regions(lab))))
+            else:
+                m = dice_hd95(pred, ref_regions(lab))
+                res.append({"hospital": h, "case": c, **{f"dice_{k}": v[0] for k, v in m.items()},
+                            **{f"hd95_{k}": v[1] for k, v in m.items()}})
         return res
 
     @staticmethod
@@ -328,6 +332,18 @@ def run(cfg, rows, out_dir, log, resume=None):
         sim.load(resume)
     budget = cfg["time_budget_h"] * 3600
     method = cfg["method"]
+    if cfg.get("eval_only"):
+        # re-run the test pass of a finished run from its saved state (same
+        # best checkpoint, same patients, same TTA) with the full metric set
+        if not (resume and Path(resume).exists()):
+            raise RuntimeError("eval_only needs the run's state.pt")
+        if method in ("centralized", "local"):
+            need = ["ALL"] if method == "centralized" else sim.H
+            missing = [h for h in need if h not in sim.personal]
+            if missing:
+                raise RuntimeError(f"eval_only: training not finished for {missing}")
+            return run_nonfed(sim, cfg, out, log)
+        return finish(sim, cfg, out, log)
     if method in ("centralized", "local"):
         return run_nonfed(sim, cfg, out, log)
     while sim.round < cfg["rounds"]:
@@ -426,9 +442,8 @@ def run_nonfed(sim, cfg, out, log):
             cases = sim.clients[h]["test"] if h != "UNSEEN" else [r["case"] for r in sim.rows if r["hospital"] == "UNSEEN"]
             for c in cases:
                 img = np.load(CACHE / f"{c}_img.npy"); lab = np.load(CACHE / f"{c}_lab.npy")
-                mm = dice_hd95(predict(sim.model, img, cfg["patch"], tta=cfg["tta"]), ref_regions(lab))
-                res.append({"hospital": h, "case": c, **{f"dice_{k}": v[0] for k, v in mm.items()},
-                            **{f"hd95_{k}": v[1] for k, v in mm.items()}})
+                pred = predict(sim.model, img, cfg["patch"], tta=cfg["tta"])
+                res.append(metric_row(h, c, seg_metrics(pred, ref_regions(lab))))
         import csv
         with open(out / "test_per_patient.csv", "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(res[0])); w.writeheader(); w.writerows(res)
