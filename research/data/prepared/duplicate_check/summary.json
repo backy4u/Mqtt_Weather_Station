@@ -1,0 +1,49 @@
+{
+ "control": {
+  "pairs": 262,
+  "top1": 260,
+  "true_score_min": 0.041616205126047134,
+  "true_score_p01": 0.2407275065779686,
+  "best_other_max": 0.5650410652160645,
+  "ucsf_not_in_brats_training_best_max": 0.5133428573608398,
+  "ucsf_not_in_brats_training_n": 203
+ },
+ "queries": {
+  "upenn_vs_brats21": {
+   "n": 671,
+   "best_score_quantiles": {
+    "0": 0.19331029057502747,
+    "0.5": 0.855514645576477,
+    "0.9": 1.0,
+    "0.99": 1.0000004768371582,
+    "1": 1.0000008344650269
+   },
+   "n_above_true_score_min": 671,
+   "n_above_best_other_max": 403
+  },
+  "ds007045_vs_brats21": {
+   "n": 363,
+   "best_score_quantiles": {
+    "0": 0.12345041334629059,
+    "0.5": 0.23053443431854248,
+    "0.9": 0.2767309546470642,
+    "0.99": 0.3157883286476135,
+    "1": 0.3275797665119171
+   },
+   "n_above_true_score_min": 363,
+   "n_above_best_other_max": 0
+  },
+  "ds007045_vs_africa": {
+   "n": 363,
+   "best_score_quantiles": {
+    "0": 0.12168224900960922,
+    "0.5": 0.2467869222164154,
+    "0.9": 0.3024432361125946,
+    "0.99": 0.33922839164733887,
+    "1": 0.4076876640319824
+   },
+   "n_above_true_score_min": 363,
+   "n_above_best_other_max": 0
+  }
+ }
+}

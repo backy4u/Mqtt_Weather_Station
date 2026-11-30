@@ -1,0 +1,9 @@
+{
+ "pairs": 262,
+ "top1": 260,
+ "true_score_min": 0.041616205126047134,
+ "true_score_p01": 0.2407275065779686,
+ "best_other_max": 0.5650410652160645,
+ "ucsf_not_in_brats_training_best_max": 0.5133428573608398,
+ "ucsf_not_in_brats_training_n": 203
+}

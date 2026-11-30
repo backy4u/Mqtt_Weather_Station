@@ -75,3 +75,47 @@ cohort, 36 in validation; 247 and 36 in the MGMT cohorts), including 5 of the
 Article 1 trains on BraTS 2021 training data, so any Article 2/3 model that
 starts from the Article 1 encoder must keep these patients out of its test
 sets or report the overlap.
+
+## Duplicate check (fedglio-dupcheck, Kaggle CPU, 29 Nov 2026)
+
+Method in `sim/dup_check.py`: every scan in the same cached form, fingerprint
+= FLAIR and T1-Gd brain crops resampled to 32^3, similarity = Pearson
+correlation, maximum over the 8 axis flips. Raw outputs in
+`prepared/duplicate_check/`.
+
+**Positive control (UCSF-PDGM, BraTS 2021 ID known from the metadata).** Of the
+262 UCSF scans in the BraTS 2021 training cohort, 260 have their true BraTS
+case as the best match (2 failures, true scores 0.09 and 0.04). Best score of
+any wrong BraTS case for these scans: at most 0.565. UCSF scans with no BraTS
+ID (203): best score at most 0.513.
+
+Rules, both taken from the control and applied unchanged:
+* duplicate: best score > 0.565 (the highest wrong-match score in the
+  control). Control: finds 223/262 known pairs (85%), 0 of 203 scans without
+  a BraTS ID.
+* possible duplicate (added after seeing the control, to catch more of the
+  re-processed pairs): best score > 0.4 and tumour volume within 2% of the
+  match. Both rules together: 251/262 known pairs (96%), 1 of 203 scans
+  without a BraTS ID.
+
+| Query | Scans | Duplicate | Possible | Not detected |
+|---|---|---|---|---|
+| UPenn-GBM vs BraTS 2021 | 671 (630 patients) | 403 scans, 399 patients | 6 scans, 6 patients | 262 scans, 225 patients |
+| ds007045 vs BraTS 2021 | 363 | 0 (highest score 0.33) | 0 | 363 |
+| ds007045 vs BraTS-Africa | 363 | 0 (highest score 0.41) | 0 | 363 |
+
+274 UPenn scans match a BraTS case with correlation >= 0.999 (identical
+images). The 4 UPenn follow-up scans flagged match the same BraTS case as that
+patient's pre-operative scan. Per-scan results:
+`prepared/duplicates_upenn_brats2021.csv`.
+
+What this means:
+* Article 1: no overlap was found between ds007045 (H10-H17) and BraTS 2021
+  or BraTS-Africa, so no patient appears in two federation hospitals or in
+  both the federation and the unseen test site. The method misses some
+  duplicates (15% of the control pairs below the first rule; 1.5% of control
+  pairs score below 0.33), so this is strong evidence, not proof.
+* Articles 2 and 3: 399 (+6 possible) UPenn patients and 298 UCSF scans are
+  also in BraTS 2021. A model that starts from the Article 1 encoder (trained
+  on BraTS 2021) must keep them out of its test sets, or report results with
+  and without them.
