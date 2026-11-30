@@ -1,5 +1,11 @@
 # Article 1 run queue (128³ patches, full data, protocol as in the article)
 
+**PAUSED 30 Nov 2026 11:00 UTC at the user's request; resume next week.**
+Nothing is running on Kaggle. To resume: re-enable the scheduled task
+"Article 1 run queue driver" (trig_011WJPg1oxKnLSXvoG4aRSTG), or launch by hand:
+`python launch.py fedglio-c3-seed0 runs/c3_seed0.json --source backy4u/fedglio-c2-seed0 backy4u/fedglio-c1-seed0 backy4u/fedglio-s1s2-seed0`
+then c4 (`runs/c4_seed0.json`). All saved states are in those kernels' outputs.
+
 Each Kaggle session: 2x T4, one list of runs per GPU, run in order; training
 stops 10.2 h after the session starts so test evaluation fits in the 12 h
 limit. A run that does not finish saves state.pt and resumes in a later
