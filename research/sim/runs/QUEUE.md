@@ -83,6 +83,13 @@ and in the 3-seed final runs. Long centralized runs now save at every
 Resume check (CPU, 29 Nov): a 6-step centralized run paused twice mid-run
 and resumed reproduced the uninterrupted run exactly (same validation
 history, max weight difference 0.0, same test Dice), after the random-number
-state was added to the checkpoint. Launch c4 with
+state was added to the checkpoint.
+Resume check (CPU, 7 Dec, code at commit 3a26ff1): a 3-round FedAvg run
+(2 hospitals per round, 2 local steps) and a local-only run were each split
+over 3 sessions by the time budget and resumed from state.pt. Both matched the
+uninterrupted run exactly: loss history equal, max weight difference 0.0.
+c3 and c4 were pushed before 3a26ff1, so they resume per round but their
+federated runs are not RNG-exact across a pause; later kernels use 3a26ff1.
+Launch c4 with
 `python launch.py fedglio-c4-seed0 runs/c4_seed0.json --source <c3 kernel if it left FedProx 0.1 or anything paused>`
 once c3 has finished.
