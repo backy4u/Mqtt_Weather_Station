@@ -1,10 +1,6 @@
 # Article 1 run queue (128³ patches, full data, protocol as in the article)
 
-**PAUSED 30 Nov 2026 11:00 UTC at the user's request; resume next week.**
-Nothing is running on Kaggle. To resume: re-enable the scheduled task
-"Article 1 run queue driver" (trig_011WJPg1oxKnLSXvoG4aRSTG), or launch by hand:
-`python launch.py fedglio-c3-seed0 runs/c3_seed0.json --source backy4u/fedglio-c2-seed0 backy4u/fedglio-c1-seed0 backy4u/fedglio-s1s2-seed0`
-then c4 (`runs/c4_seed0.json`). All saved states are in those kernels' outputs.
+Paused 30 Nov to 7 Dec at the user's request. Resumed 7 Dec 2026 11:46 UTC: c3 and c4 launched together.
 
 Each Kaggle session: 2x T4, one list of runs per GPU, run in order; training
 stops 10.2 h after the session starts so test evaluation fits in the 12 h
@@ -33,8 +29,8 @@ Hyperparameters are chosen on validation macro Dice only (search runs have
 test evaluation switched off), then fixed before any final run.
 
 
-| 5 | fedglio-c3-seed0 | c3_seed0.json | GPU0: finish S2 local (H15-H17 + test), FedProx 0.001, eval-only S3 real, eval-only S1. GPU1: Ditto 0.1, FedProx 0.01, eval-only S3 IID, Ditto 1.0 | rebuilt 09:15 UTC 29 Nov; REFUSED (weekly GPU quota of 30 h used up); relaunch at each check until accepted (--source backy4u/fedglio-c2-seed0 backy4u/fedglio-c1-seed0 backy4u/fedglio-s1s2-seed0). When several sources hold a run's state.pt, run_kernel.py now resumes from the most advanced one |
-| 6 | fedglio-c4-seed0 | c4_seed0.json | GPU0: S1m centralized with the federated step budget (60,000 steps, about 13 h, needs two sessions); GPU1: FedProx 0.1 search | after c3 |
+| 5 | fedglio-c3-seed0 | c3_seed0.json | GPU0: finish S2 local (H15-H17 + test), FedProx 0.001, eval-only S3 real, eval-only S1. GPU1: Ditto 0.1, FedProx 0.01, eval-only S3 IID, Ditto 1.0 | launched 7 Dec 11:45 UTC (--source backy4u/fedglio-c2-seed0 backy4u/fedglio-c1-seed0 backy4u/fedglio-s1s2-seed0) |
+| 6 | fedglio-c4-seed0 | c4_seed0.json | GPU0: S1m centralized with the federated step budget (60,000 steps, about 13 h, needs two sessions); GPU1: FedProx 0.1 search | launched 7 Dec 11:46 UTC (independent of c3; no source needed) |
 
 ## Completion rules (agreed 29 Nov: complete every run; waiting for the GPU quota is fine)
 
