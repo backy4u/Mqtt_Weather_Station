@@ -29,8 +29,8 @@ Hyperparameters are chosen on validation macro Dice only (search runs have
 test evaluation switched off), then fixed before any final run.
 
 
-| 5 | fedglio-c3-seed0 | c3_seed0.json | GPU0: finish S2 local (H15-H17 + test), FedProx 0.001, eval-only S3 real, eval-only S1. GPU1: Ditto 0.1, FedProx 0.01, eval-only S3 IID, Ditto 1.0 | launched 7 Dec 11:45 UTC (--source backy4u/fedglio-c2-seed0 backy4u/fedglio-c1-seed0 backy4u/fedglio-s1s2-seed0) |
-| 6 | fedglio-c4-seed0 | c4_seed0.json | GPU0: S1m centralized with the federated step budget (60,000 steps, about 13 h, needs two sessions); GPU1: FedProx 0.1 search | launched 7 Dec 11:46 UTC (independent of c3; no source needed) |
+| 5 | fedglio-c3-seed0 | c3_seed0.json | GPU0: finish S2 local (H15-H17 + test), FedProx 0.001, eval-only S3 real, eval-only S1. GPU1: Ditto 0.1, FedProx 0.01, eval-only S3 IID, Ditto 1.0 | launched 7 Dec 11:45 UTC, queued, running by 8 Dec 02:45 UTC (--source backy4u/fedglio-c2-seed0 backy4u/fedglio-c1-seed0 backy4u/fedglio-s1s2-seed0) |
+| 6 | fedglio-c4-seed0 | c4_seed0.json | GPU0: S1m centralized with the federated step budget (60,000 steps, about 13 h, needs two sessions); GPU1: FedProx 0.1 search | launched 7 Dec 11:46 UTC, queued, running by 8 Dec 02:45 UTC (independent of c3; no source needed) |
 
 ## Completion rules (agreed 29 Nov: complete every run; waiting for the GPU quota is fine)
 
