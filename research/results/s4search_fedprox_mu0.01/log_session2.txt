@@ -1,0 +1,7 @@
+23:15:25 resume from /kaggle/input/fedglio-c1-seed0/s4search_fedprox_mu0.01/state.pt
+23:15:27 resumed at round 10
+00:22:24 round 20 loss 0.522 val macro Dice 0.8180 (1.039 h)
+01:30:42 round 30 loss 0.335 val macro Dice 0.8499 (2.176 h)
+02:37:37 round 40 loss 0.283 val macro Dice 0.8604 (3.303 h)
+03:43:43 round 50 loss 0.264 val macro Dice 0.8630 (4.404 h)
+03:43:43 RESULT {"status": "done", "test": null}

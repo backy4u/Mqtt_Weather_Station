@@ -18,16 +18,19 @@
   "val_every": 10,
   "val_per_h": 5,
   "tta": true,
-  "time_budget_h": 9.668072484930356,
+  "time_budget_h": 4.017147748404079,
   "central_steps": 7500,
-  "test": true
+  "test": true,
+  "eval_only": true
  },
  "deviations": [
   "Flower replaced by an equivalent in-process sequential client loop (checkpoint/resume across Kaggle sessions).",
   "Instance norm uses learnable affine parameters (MONAI default is affine=False, which would leave FedBN nothing local).",
   "Patch sampling: 1/3 of patches centred on tumour (nnU-Net style); Article 1 did not specify.",
   "SCAFFOLD control-variate correction is added to the gradient before the AdamW step (shared optimizer across methods).",
-  "Validation during training: every 10 rounds on up to 5 validation patients per hospital, without TTA."
+  "Validation during training: every 10 rounds on up to 5 validation patients per hospital, without TTA.",
+  "Normalized surface Dice uses a voxel-surface approximation (boundary voxels and Euclidean distance transforms), not a mesh surface.",
+  "Local-only baseline: H15-H17 have no validation patients under the 70/15/15 split, so their local models keep the final weights (no checkpoint selection)."
  ],
  "best_val_round": 150,
  "best_val_macro_dice": 0.8906941193784151,
@@ -2757,5 +2760,5 @@
   },
   "unseen": 0.8228656707610528
  },
- "test_seconds": 4314
+ "test_seconds": 4015
 }

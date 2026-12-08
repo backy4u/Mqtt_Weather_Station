@@ -13,7 +13,7 @@ session (that session lists the previous kernel in --source).
 | 2 | fedglio-s3-seed0 | s3_seed0.json | S3 FedAvg real split, FedAvg IID split | done 20:12 UTC 28 Nov: paused at round 98 (real) and 85 (IID), state saved |
 | 3 | fedglio-c1-seed0 | c1_seed0.json | finish S3 FedAvg real and IID; then FedProx mu 0.001 / 0.01 search | done 29 Nov: S3 real and IID complete (150 rounds, tested); FedProx 0.001 paused at round 29, 0.01 at round 10 |
 | 4 | fedglio-c2-seed0 | c2_seed0.json | finish S2 local; FedProx mu 0.1; Ditto lambda 0.1 / 1.0 search | done 09:00 UTC 29 Nov: S2 trained H11-H14 then stopped with an error at H15 (H15-H17 have no validation patients; fixed 29 Nov, final weights kept for those three, listed in DEVIATIONS); Ditto 0.1 paused at round 44 (val 0.8609 at round 40); FedProx 0.1 and Ditto 1.0 not started (GPU 0 stopped by the error, GPU 1 out of time) |
-| 5-7 | fedglio-search-a/b/c | search_*.json | proposed method: rank 4/8/16 x tau 0.5/1/2 (50 rounds, seed 0) | queued |
+| 5-7 | fedglio-search-a/b/c | search_*.json | proposed method: rank 4/8/16 x tau 0.5/1/2 (50 rounds, seed 0). r4 tau 0.5 moved to c5 and r8 tau 1.0 moved from search_b to search_a on 8 Dec (each of the 9 runs is in exactly one file) | search-a launched 8 Dec 08:51 UTC; search-b, search-c queued |
 | 8+ | final runs | written after the search | 9 methods x 3 seeds at 150 rounds, chosen settings | after search |
 
 **Full metric set (added 29 Nov).** Test passes now record, per region, Dice,
@@ -29,8 +29,10 @@ Hyperparameters are chosen on validation macro Dice only (search runs have
 test evaluation switched off), then fixed before any final run.
 
 
-| 5 | fedglio-c3-seed0 | c3_seed0.json | GPU0: finish S2 local (H15-H17 + test), FedProx 0.001, eval-only S3 real, eval-only S1. GPU1: Ditto 0.1, FedProx 0.01, eval-only S3 IID, Ditto 1.0 | launched 7 Dec 11:45 UTC, queued, running by 8 Dec 02:45 UTC (--source backy4u/fedglio-c2-seed0 backy4u/fedglio-c1-seed0 backy4u/fedglio-s1s2-seed0) |
-| 6 | fedglio-c4-seed0 | c4_seed0.json | GPU0: S1m centralized with the federated step budget (60,000 steps, about 13 h, needs two sessions); GPU1: FedProx 0.1 search | launched 7 Dec 11:46 UTC, queued, running by 8 Dec 02:45 UTC (independent of c3; no source needed) |
+| 5 | fedglio-c3-seed0 | c3_seed0.json | GPU0: finish S2 local (H15-H17 + test), FedProx 0.001, eval-only S3 real, eval-only S1. GPU1: Ditto 0.1, FedProx 0.01, eval-only S3 IID, Ditto 1.0 | done 8 Dec 07:56 UTC: S2 local complete (H15-H17 trained, tested: macro Dice 0.860); eval-only S1, S3 real, S3 IID reproduced Dice and HD95 exactly for all 396 patients (max difference 0) and added the full metric set; FedProx 0.001 and 0.01 and Ditto 0.1 searches complete at round 50; Ditto 1.0 paused at round 15 |
+| 6 | fedglio-c4-seed0 | c4_seed0.json | GPU0: S1m centralized with the federated step budget (60,000 steps, about 13 h, needs two sessions); GPU1: FedProx 0.1 search | done 8 Dec 07:49 UTC: S1m paused at step 26,500/60,000 (val 0.9045); FedProx 0.1 search complete at round 50 |
+| 7 | fedglio-c5-seed0 | c5_seed0.json | GPU0: continue S1m (step 26,500 → 60,000; needs one more session after this). GPU1: continue Ditto 1.0 (round 15 → 50), then search r4 tau 0.5 | launched 8 Dec 08:50 UTC (--source backy4u/fedglio-c4-seed0 backy4u/fedglio-c3-seed0) |
+| 8 | fedglio-search-a | search_a.json | GPU0: r4 tau 1.0, r8 tau 1.0. GPU1: r4 tau 2.0, r8 tau 0.5 | launched 8 Dec 08:51 UTC |
 
 ## Completion rules (agreed 29 Nov: complete every run; waiting for the GPU quota is fine)
 

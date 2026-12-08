@@ -1,0 +1,4 @@
+21:54:06 resume from /kaggle/input/fedglio-c2-seed0/s4search_ditto_lam0.1/state.pt
+21:55:25 resumed at round 44
+23:15:14 round 50 loss 0.252 val macro Dice 0.8614 (1.268 h)
+23:15:19 RESULT {"status": "done", "test": null}

@@ -1,0 +1,16 @@
+21:54:26 several states found: {'/kaggle/input/fedglio-c2-seed0/s2_local_seed0/state.pt': (0, 14, 0, 117), '/kaggle/input/fedglio-s1s2-seed0/s2_local_seed0/state.pt': (0, 10, 0, 91)}
+21:54:26 resume from /kaggle/input/fedglio-c2-seed0/s2_local_seed0/state.pt
+21:55:10 resumed at round 0
+22:02:12 local H15: step 500/1925 loss 1.028 val n/a, no validation patients (420s)
+22:09:19 local H15: step 1000/1925 loss 0.551 val n/a, no validation patients (847s)
+22:16:27 local H15: step 1500/1925 loss 0.330 val n/a, no validation patients (1275s)
+22:22:31 local H15: step 1925/1925 loss 0.257 val n/a, no validation patients (1639s)
+22:29:38 local H16: step 500/1796 loss 0.935 val n/a, no validation patients (426s)
+22:36:43 local H16: step 1000/1796 loss 0.482 val n/a, no validation patients (851s)
+22:43:45 local H16: step 1500/1796 loss 0.270 val n/a, no validation patients (1272s)
+22:47:54 local H16: step 1796/1796 loss 0.215 val n/a, no validation patients (1521s)
+22:54:59 local H17: step 500/1103 loss 1.089 val n/a, no validation patients (423s)
+23:02:02 local H17: step 1000/1103 loss 0.734 val n/a, no validation patients (847s)
+23:03:31 local H17: step 1103/1103 loss 0.629 val n/a, no validation patients (936s)
+23:46:45 test {"macro_dice": 0.8596028653647306, "per_hospital": {"H01": 0.9222687823455996, "H02": 0.9179177828668588, "H03": 0.8923808695537452, "H04": 0.6839457981989739, "H05": 0.9108197058384006, "H06": 0.8563580610967375, "H07": 0.9248583772493698, "H08": 0.8827006848749318, "H09": 0.8479001521205173, "H10": 0.9155672006745825, "H11": 0.856230173075036, "H12": 0.9165876729934069, "H13": 0.7785188007725378, "H14": 0.9116393262469641, "H15": 0.9236945381005391, "H16": 0.8292714039901078, "H17": 0.6425893812021101}, "unseen": null}
+23:46:45 RESULT {"status": "done", "test": {"macro_dice": 0.8596028653647306, "per_hospital": {"H01": 0.9222687823455996, "H02": 0.9179177828668588, "H03": 0.8923808695537452, "H04": 0.6839457981989739, "H05": 0.9108197058384006, "H06": 0.8563580610967375, "H07": 0.9248583772493698, "H08": 0.8827006848749318, "H09": 0.8479001521205173, "H10": 0.9155672006745825, "H11": 0.856230173075036, "H12": 0.9165876729934069, "H13": 0.7785188007725378, "H14": 0.9116393262469641, "H15": 0.9236945381005391, "H16": 0.8292714039901078, "H17": 0.6425893812021101}, "unseen": null}}
