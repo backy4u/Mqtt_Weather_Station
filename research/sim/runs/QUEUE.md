@@ -31,8 +31,9 @@ test evaluation switched off), then fixed before any final run.
 
 | 5 | fedglio-c3-seed0 | c3_seed0.json | GPU0: finish S2 local (H15-H17 + test), FedProx 0.001, eval-only S3 real, eval-only S1. GPU1: Ditto 0.1, FedProx 0.01, eval-only S3 IID, Ditto 1.0 | done 8 Dec 07:56 UTC: S2 local complete (H15-H17 trained, tested: macro Dice 0.860); eval-only S1, S3 real, S3 IID reproduced Dice and HD95 exactly for all 396 patients (max difference 0) and added the full metric set; FedProx 0.001 and 0.01 and Ditto 0.1 searches complete at round 50; Ditto 1.0 paused at round 15 |
 | 6 | fedglio-c4-seed0 | c4_seed0.json | GPU0: S1m centralized with the federated step budget (60,000 steps, about 13 h, needs two sessions); GPU1: FedProx 0.1 search | done 8 Dec 07:49 UTC: S1m paused at step 26,500/60,000 (val 0.9045); FedProx 0.1 search complete at round 50 |
-| 7 | fedglio-c5-seed0 | c5_seed0.json | GPU0: continue S1m (step 26,500 → 60,000; needs one more session after this). GPU1: continue Ditto 1.0 (round 15 → 50), then search r4 tau 0.5 | launched 8 Dec 08:50 UTC (--source backy4u/fedglio-c4-seed0 backy4u/fedglio-c3-seed0) |
-| 8 | fedglio-search-a | search_a.json | GPU0: r4 tau 1.0, r8 tau 1.0. GPU1: r4 tau 2.0, r8 tau 0.5 | launched 8 Dec 08:51 UTC |
+| 7 | fedglio-c5-seed0 | c5_seed0.json | GPU0: continue S1m (step 26,500 → 60,000; needs one more session after this). GPU1: continue Ditto 1.0 (round 15 → 50), then search r4 tau 0.5 | launched 8 Dec 08:50 UTC, queued, running by 8 Dec 20:45 UTC (--source backy4u/fedglio-c4-seed0 backy4u/fedglio-c3-seed0) |
+| 8 | fedglio-search-a | search_a.json | GPU0: r4 tau 1.0, r8 tau 1.0. GPU1: r4 tau 2.0, r8 tau 0.5 | done 8 Dec 19:12 UTC: r4 tau 1.0 (val 0.8694) and r4 tau 2.0 (val 0.8711) complete at round 50; r8 tau 1.0 paused at round 38, r8 tau 0.5 at round 40 |
+| 9 | fedglio-c6-seed0 | c6_seed0.json | GPU0: continue r8 tau 1.0, then r8 tau 2.0. GPU1: continue r8 tau 0.5, then r16 tau 0.5, r16 tau 1.0 (replaces search_b) | push refused 8 Dec 20:45 UTC: weekly GPU quota (30 h) reached; relaunch with --source backy4u/fedglio-search-a after the weekly reset |
 
 ## Completion rules (agreed 29 Nov: complete every run; waiting for the GPU quota is fine)
 

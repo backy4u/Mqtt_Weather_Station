@@ -1,0 +1,66 @@
+[
+ [
+  {
+   "name": "s5search_proposed_r8_tau1.0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 50,
+    "test": false,
+    "method": "proposed",
+    "rank": 8,
+    "tau": 1.0
+   }
+  },
+  {
+   "name": "s5search_proposed_r8_tau2.0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 50,
+    "test": false,
+    "method": "proposed",
+    "rank": 8,
+    "tau": 2.0
+   }
+  }
+ ],
+ [
+  {
+   "name": "s5search_proposed_r8_tau0.5",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 50,
+    "test": false,
+    "method": "proposed",
+    "rank": 8,
+    "tau": 0.5
+   }
+  },
+  {
+   "name": "s5search_proposed_r16_tau0.5",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 50,
+    "test": false,
+    "method": "proposed",
+    "rank": 16,
+    "tau": 0.5
+   }
+  },
+  {
+   "name": "s5search_proposed_r16_tau1.0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 50,
+    "test": false,
+    "method": "proposed",
+    "rank": 16,
+    "tau": 1.0
+   }
+  }
+ ]
+]

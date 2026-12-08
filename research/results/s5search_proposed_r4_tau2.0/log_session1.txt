@@ -1,0 +1,6 @@
+10:20:49 round 10 loss 0.772 val macro Dice 0.7862 (1.027 h)
+11:26:59 round 20 loss 0.505 val macro Dice 0.8346 (2.129 h)
+12:33:21 round 30 loss 0.318 val macro Dice 0.8624 (3.233 h)
+13:40:01 round 40 loss 0.267 val macro Dice 0.8672 (4.341 h)
+14:46:46 round 50 loss 0.249 val macro Dice 0.8711 (5.453 h)
+14:46:47 RESULT {"status": "done", "test": null}
