@@ -1,0 +1,7 @@
+18:47:00 resume from /kaggle/input/notebooks/backy4u/fedglio-c3-seed0/s4search_ditto_lam1.0/state.pt
+18:48:05 resumed at round 15
+19:57:20 round 20 loss 0.506 val macro Dice 0.8202 (1.09 h)
+22:12:39 round 30 loss 0.320 val macro Dice 0.8391 (3.347 h)
+00:28:11 round 40 loss 0.269 val macro Dice 0.8579 (5.606 h)
+02:43:50 round 50 loss 0.252 val macro Dice 0.8589 (7.867 h)
+02:43:55 RESULT {"status": "done", "test": null}

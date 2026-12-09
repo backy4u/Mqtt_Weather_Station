@@ -1,0 +1,2 @@
+18:47:00 resume from /kaggle/input/notebooks/backy4u/fedglio-c4-seed0/s1m_centralized_matched_seed0/state.pt
+18:47:55 resumed at round 0

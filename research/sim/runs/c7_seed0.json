@@ -1,0 +1,39 @@
+[
+ [
+  {
+   "name": "s1m_centralized_matched_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "method": "centralized",
+    "central_steps": 60000
+   }
+  }
+ ],
+ [
+  {
+   "name": "s5search_proposed_r4_tau0.5",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 50,
+    "test": false,
+    "method": "proposed",
+    "rank": 4,
+    "tau": 0.5
+   }
+  },
+  {
+   "name": "s5search_proposed_r16_tau2.0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 50,
+    "test": false,
+    "method": "proposed",
+    "rank": 16,
+    "tau": 2.0
+   }
+  }
+ ]
+]

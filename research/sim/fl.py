@@ -336,10 +336,13 @@ def rng_state():
 
 def set_rng_state(rng):
     import torch
+    # state.pt is loaded with map_location=device, which moves these byte
+    # tensors to the GPU; torch only accepts RNG states as CPU ByteTensors.
+    cpu = lambda t: t.detach().to("cpu", torch.uint8) if torch.is_tensor(t) else torch.as_tensor(t, dtype=torch.uint8)
     if rng.get("torch") is not None:
-        torch.set_rng_state(rng["torch"])
+        torch.set_rng_state(cpu(rng["torch"]))
     if rng.get("cuda") is not None and torch.cuda.is_available():
-        torch.cuda.set_rng_state_all(rng["cuda"])
+        torch.cuda.set_rng_state_all([cpu(t) for t in rng["cuda"]])
     if rng.get("numpy") is not None:
         np.random.set_state(rng["numpy"])
 
