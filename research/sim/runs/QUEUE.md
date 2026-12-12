@@ -14,7 +14,7 @@ session (that session lists the previous kernel in --source).
 | 3 | fedglio-c1-seed0 | c1_seed0.json | finish S3 FedAvg real and IID; then FedProx mu 0.001 / 0.01 search | done 29 Nov: S3 real and IID complete (150 rounds, tested); FedProx 0.001 paused at round 29, 0.01 at round 10 |
 | 4 | fedglio-c2-seed0 | c2_seed0.json | finish S2 local; FedProx mu 0.1; Ditto lambda 0.1 / 1.0 search | done 09:00 UTC 29 Nov: S2 trained H11-H14 then stopped with an error at H15 (H15-H17 have no validation patients; fixed 29 Nov, final weights kept for those three, listed in DEVIATIONS); Ditto 0.1 paused at round 44 (val 0.8609 at round 40); FedProx 0.1 and Ditto 1.0 not started (GPU 0 stopped by the error, GPU 1 out of time) |
 | 5-7 | fedglio-search-a/b/c | search_*.json | proposed method: rank 4/8/16 x tau 0.5/1/2 (50 rounds, seed 0). r4 tau 0.5 moved to c5 and r8 tau 1.0 moved from search_b to search_a on 8 Dec (each of the 9 runs is in exactly one file) | search-a launched 8 Dec 08:51 UTC; search-b, search-c queued |
-| 8+ | final runs | written after the search | 9 methods x 3 seeds at 150 rounds, chosen settings | after search |
+| 8+ | final runs | final_queue.json | 24 runs, see 'Final runs' below | written 12 Dec; first session after the 19 Dec quota reset |
 
 **Full metric set (added 29 Nov).** Test passes now record, per region, Dice,
 HD95, surface Dice at 1 and 2 mm, sensitivity, precision and predicted and
@@ -35,7 +35,7 @@ test evaluation switched off), then fixed before any final run.
 | 8 | fedglio-search-a | search_a.json | GPU0: r4 tau 1.0, r8 tau 1.0. GPU1: r4 tau 2.0, r8 tau 0.5 | done 8 Dec 19:12 UTC: r4 tau 1.0 (val 0.8694) and r4 tau 2.0 (val 0.8711) complete at round 50; r8 tau 1.0 paused at round 38, r8 tau 0.5 at round 40 |
 | 9 | fedglio-c6-seed0 | c6_seed0.json | GPU0: continue r8 tau 1.0, then r8 tau 2.0. GPU1: continue r8 tau 0.5, then r16 tau 0.5, r16 tau 1.0 (replaces search_b) | launched 12 Dec 00:10 UTC; done 12 Dec 10:29 UTC: r8 tau 0.5 (0.8691), r8 tau 1.0 (0.8679), r8 tau 2.0 (0.8680), r16 tau 0.5 (0.8771) complete at round 50; r16 tau 1.0 paused at round 25 |
 | 10 | fedglio-c7-seed0 | c7_seed0.json | GPU0: continue S1m (step 26,500 → 60,000). GPU1: continue r4 tau 0.5 (round 17 → 50), then r16 tau 2.0 (replaces search_c) | launched 12 Dec 00:10 UTC; done 12 Dec 10:34 UTC: S1m resumed on GPU with the RNG fix and reached step 51,000/60,000 (val 0.9059); r4 tau 0.5 (0.8737) and r16 tau 2.0 (0.8759) complete at round 50 |
-| 11 | fedglio-c8-seed0 | c8_seed0.json | GPU0: finish S1m (step 51,000 → 60,000, then test). GPU1: finish r16 tau 1.0 (round 25 → 50), the last search run | launched 12 Dec 14:46 UTC (--source backy4u/fedglio-c7-seed0 backy4u/fedglio-c6-seed0) |
+| 11 | fedglio-c8-seed0 | c8_seed0.json | GPU0: finish S1m (step 51,000 → 60,000, then test). GPU1: finish r16 tau 1.0 (round 25 → 50), the last search run | done 12 Dec 19:58 UTC: S1m complete (60,000 steps, tested: macro Dice 0.918, all 396 patients + BraTS-Africa); r16 tau 1.0 complete at round 50 (0.87707). All search runs are done |
 
 ## Completion rules (agreed 29 Nov: complete every run; waiting for the GPU quota is fine)
 
@@ -98,3 +98,30 @@ federated runs are not RNG-exact across a pause; later kernels use 3a26ff1.
 Launch c4 with
 `python launch.py fedglio-c4-seed0 runs/c4_seed0.json --source <c3 kernel if it left FedProx 0.1 or anything paused>`
 once c3 has finished.
+
+
+## Search result and chosen settings (12 Dec 2026, validation macro Dice at round 50, seed 0)
+
+Rule fixed before the search: highest validation macro Dice, no other criterion.
+FedProx: mu 0.001 0.8674, mu 0.01 0.8630, mu 0.1 0.8469 -> mu 0.001.
+Ditto: lambda 0.1 0.8614, lambda 1.0 0.8589 -> lambda 0.1.
+Proposed (rank x tau): r4 0.8737/0.8694/0.8711, r8 0.8691/0.8679/0.8680,
+r16 0.87715/0.87707/0.8759 (tau 0.5/1/2) -> rank 16, tau 0.5. r16 tau 0.5 and
+tau 1.0 differ by 0.00008, which is within run-to-run noise; the rule is applied
+as fixed and the near-tie is reported in the paper. All 9 settings lie within
+0.0094 of each other. Note: Article 1 text and Figure 3 describe rank 8 (the
+default); they are updated to rank 16 (adapters 25,600 parameters).
+
+## Final runs (150 rounds; seeds 0, 1, 2)
+
+The seed-0 runs of FedAvg (real split), local-only and step-matched centralized
+already ran with the final protocol (same code path and settings; later code
+changes only added metrics and fixed resume) and are used as seed 0. The other
+24 runs are in final_queue.json, in this order: the six remaining methods at
+seed 0 (proposed, FedProx, Ditto, SCAFFOLD, FedBN, FedRep), then all nine
+methods at seed 1, then at seed 2. Each session takes two runs, one per GPU,
+continuations of paused runs first, then the next runs from final_queue.json.
+A 150-round federated run needs about two sessions (Ditto about three).
+Do not start final runs before the 19 Dec 00:00 UTC quota reset: about 4 GPU
+hours were left this week, and a session stopped by the quota may lose its
+output.

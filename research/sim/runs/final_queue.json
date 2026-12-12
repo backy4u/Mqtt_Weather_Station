@@ -1,0 +1,230 @@
+[
+ {
+  "name": "s5_proposed_seed0",
+  "cfg": {
+   "seed": 0,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "proposed",
+   "rank": 16,
+   "tau": 0.5
+  }
+ },
+ {
+  "name": "s4_fedprox_seed0",
+  "cfg": {
+   "seed": 0,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "fedprox",
+   "mu": 0.001
+  }
+ },
+ {
+  "name": "s4_ditto_seed0",
+  "cfg": {
+   "seed": 0,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "ditto",
+   "lam": 0.1
+  }
+ },
+ {
+  "name": "s4_scaffold_seed0",
+  "cfg": {
+   "seed": 0,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "scaffold"
+  }
+ },
+ {
+  "name": "s4_fedbn_seed0",
+  "cfg": {
+   "seed": 0,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "fedbn"
+  }
+ },
+ {
+  "name": "s4_fedrep_seed0",
+  "cfg": {
+   "seed": 0,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "fedrep"
+  }
+ },
+ {
+  "name": "s5_proposed_seed1",
+  "cfg": {
+   "seed": 1,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "proposed",
+   "rank": 16,
+   "tau": 0.5
+  }
+ },
+ {
+  "name": "s4_fedprox_seed1",
+  "cfg": {
+   "seed": 1,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "fedprox",
+   "mu": 0.001
+  }
+ },
+ {
+  "name": "s4_ditto_seed1",
+  "cfg": {
+   "seed": 1,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "ditto",
+   "lam": 0.1
+  }
+ },
+ {
+  "name": "s4_scaffold_seed1",
+  "cfg": {
+   "seed": 1,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "scaffold"
+  }
+ },
+ {
+  "name": "s4_fedbn_seed1",
+  "cfg": {
+   "seed": 1,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "fedbn"
+  }
+ },
+ {
+  "name": "s4_fedrep_seed1",
+  "cfg": {
+   "seed": 1,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "fedrep"
+  }
+ },
+ {
+  "name": "s3_fedavg_real_seed1",
+  "cfg": {
+   "seed": 1,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "fedavg",
+   "split": "real"
+  }
+ },
+ {
+  "name": "s2_local_seed1",
+  "cfg": {
+   "seed": 1,
+   "time_budget_h": 10.0,
+   "method": "local"
+  }
+ },
+ {
+  "name": "s1m_centralized_matched_seed1",
+  "cfg": {
+   "seed": 1,
+   "time_budget_h": 10.0,
+   "method": "centralized",
+   "central_steps": 60000
+  }
+ },
+ {
+  "name": "s5_proposed_seed2",
+  "cfg": {
+   "seed": 2,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "proposed",
+   "rank": 16,
+   "tau": 0.5
+  }
+ },
+ {
+  "name": "s4_fedprox_seed2",
+  "cfg": {
+   "seed": 2,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "fedprox",
+   "mu": 0.001
+  }
+ },
+ {
+  "name": "s4_ditto_seed2",
+  "cfg": {
+   "seed": 2,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "ditto",
+   "lam": 0.1
+  }
+ },
+ {
+  "name": "s4_scaffold_seed2",
+  "cfg": {
+   "seed": 2,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "scaffold"
+  }
+ },
+ {
+  "name": "s4_fedbn_seed2",
+  "cfg": {
+   "seed": 2,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "fedbn"
+  }
+ },
+ {
+  "name": "s4_fedrep_seed2",
+  "cfg": {
+   "seed": 2,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "fedrep"
+  }
+ },
+ {
+  "name": "s3_fedavg_real_seed2",
+  "cfg": {
+   "seed": 2,
+   "time_budget_h": 10.0,
+   "rounds": 150,
+   "method": "fedavg",
+   "split": "real"
+  }
+ },
+ {
+  "name": "s2_local_seed2",
+  "cfg": {
+   "seed": 2,
+   "time_budget_h": 10.0,
+   "method": "local"
+  }
+ },
+ {
+  "name": "s1m_centralized_matched_seed2",
+  "cfg": {
+   "seed": 2,
+   "time_budget_h": 10.0,
+   "method": "centralized",
+   "central_steps": 60000
+  }
+ }
+]
