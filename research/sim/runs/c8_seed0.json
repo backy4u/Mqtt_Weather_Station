@@ -1,0 +1,27 @@
+[
+ [
+  {
+   "name": "s1m_centralized_matched_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "method": "centralized",
+    "central_steps": 60000
+   }
+  }
+ ],
+ [
+  {
+   "name": "s5search_proposed_r16_tau1.0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 50,
+    "test": false,
+    "method": "proposed",
+    "rank": 16,
+    "tau": 1.0
+   }
+  }
+ ]
+]
