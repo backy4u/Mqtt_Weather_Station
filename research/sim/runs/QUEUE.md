@@ -14,6 +14,7 @@ session (that session lists the previous kernel in --source).
 | 3 | fedglio-c1-seed0 | c1_seed0.json | finish S3 FedAvg real and IID; then FedProx mu 0.001 / 0.01 search | done 29 Nov: S3 real and IID complete (150 rounds, tested); FedProx 0.001 paused at round 29, 0.01 at round 10 |
 | 4 | fedglio-c2-seed0 | c2_seed0.json | finish S2 local; FedProx mu 0.1; Ditto lambda 0.1 / 1.0 search | done 09:00 UTC 29 Nov: S2 trained H11-H14 then stopped with an error at H15 (H15-H17 have no validation patients; fixed 29 Nov, final weights kept for those three, listed in DEVIATIONS); Ditto 0.1 paused at round 44 (val 0.8609 at round 40); FedProx 0.1 and Ditto 1.0 not started (GPU 0 stopped by the error, GPU 1 out of time) |
 | 5-7 | fedglio-search-a/b/c | search_*.json | proposed method: rank 4/8/16 x tau 0.5/1/2 (50 rounds, seed 0). r4 tau 0.5 moved to c5 and r8 tau 1.0 moved from search_b to search_a on 8 Dec (each of the 9 runs is in exactly one file) | search-a launched 8 Dec 08:51 UTC; search-b, search-c queued |
+| 7b | fedglio-f00 | f00.json | s5_proposed_seed0 (GPU0) + s4_fedprox_seed0 (GPU1), 2.75 h budget each, uses the ~4 GPU h left this week (user approved 13 Dec) | launched 13 Dec 16:53 UTC; f01 resumes both from it on 19 Dec |
 | 8+ | final runs | final_queue.json | 24 runs, see 'Final runs' below | written 12 Dec; first session after the 19 Dec quota reset |
 
 **Full metric set (added 29 Nov).** Test passes now record, per region, Dice,
@@ -122,6 +123,6 @@ seed 0 (proposed, FedProx, Ditto, SCAFFOLD, FedBN, FedRep), then all nine
 methods at seed 1, then at seed 2. Each session takes two runs, one per GPU,
 continuations of paused runs first, then the next runs from final_queue.json.
 A 150-round federated run needs about two sessions (Ditto about three).
-Do not start final runs before the 19 Dec 00:00 UTC quota reset: about 4 GPU
+Exception (13 Dec, user approved): short session f00 with a 2.75 h budget per run, which stops and saves before the quota ends. Otherwise do not start final runs before the 19 Dec 00:00 UTC quota reset: about 4 GPU
 hours were left this week, and a session stopped by the quota may lose its
 output.

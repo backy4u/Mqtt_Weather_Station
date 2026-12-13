@@ -1,0 +1,27 @@
+[
+ [
+  {
+   "name": "s5_proposed_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 2.75,
+    "rounds": 150,
+    "method": "proposed",
+    "rank": 16,
+    "tau": 0.5
+   }
+  }
+ ],
+ [
+  {
+   "name": "s4_fedprox_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 2.75,
+    "rounds": 150,
+    "method": "fedprox",
+    "mu": 0.001
+   }
+  }
+ ]
+]
