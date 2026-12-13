@@ -2,7 +2,8 @@
 
 Every size and count below was measured from research/sim (fedglio.make_unet,
 fl.add_adapters, a2_model.MGMTFusion) on 7 Dec 2026:
-  U-Net total 16,673,513 parameters; encoder 8,621,248; adapters (r = 8) 12,800;
+  U-Net without adapters 16,673,513 parameters; with rank-16 adapters (chosen by the
+  search, 12 Dec 2026) 16,699,113; encoder 8,621,248; adapters (r = 16) 25,600;
   encoder instance-norm scale/shift 4,800; feature maps for a 128^3 patch:
   32x128^3, 64x64^3, 128x32^3, 256x16^3, 320x8^3; output 3x128^3.
   MGMT fusion model total 8,653,505.
@@ -40,7 +41,7 @@ def arrow(ax, x0, y0, x1, y1, text=None, color="#9a9a94", ls="-", tx=0, ty=0.12,
 
 def article1():
     fig, ax = plt.subplots(figsize=(13.6, 8.9)); ax.set_xlim(0, 13.6); ax.set_ylim(0, 8.9); ax.axis("off")
-    ax.text(0.2, 8.75, "Residual 3D U-Net with local adapters and normalisation (16,673,513 parameters)",
+    ax.text(0.2, 8.75, "Residual 3D U-Net with local adapters and normalisation (16,699,113 parameters)",
             fontsize=13, weight="bold", color=INK, va="top")
     enc = [("Input block", "32 × 128³"), ("Down 1", "64 × 64³"), ("Down 2", "128 × 32³"),
            ("Down 3", "256 × 16³"), ("Bottleneck", "320 × 8³")]
@@ -52,7 +53,7 @@ def article1():
     ax_ = ex + w + 0.3; aw = 2.2
     for i, ((t, sz), y) in enumerate(zip(enc, ys)):
         box(ax, ex, y, w, h, t, (sz,), fc=BLUE_F, ec=BLUE_E, lw=1.6, tsize=10)
-        box(ax, ax_, y + 0.07, aw, h - 0.14, "LoRA adapter, r = 8", ("x + B(A(x)), 1×1×1 convs",),
+        box(ax, ax_, y + 0.07, aw, h - 0.14, "LoRA adapter, r = 16", ("x + B(A(x)), 1×1×1 convs",),
             fc=ORANGE_F, ec=ORANGE_E, tsize=8.8, lsize=7.9)
         arrow(ax, ex + w, y + h / 2, ax_, y + h / 2, color=ORANGE_E)
         if i < 4:
@@ -81,7 +82,7 @@ def article1():
         ax.text(0.35, 1.2 - k * 0.27, t, fontsize=8.4, color=SUB)
     leg = [(BLUE_F, BLUE_E, "Encoder: shared, averaged across hospitals (8,621,248 parameters)"),
            ("white", EDGE, "Decoder: similarity-weighted average across hospitals"),
-           (ORANGE_F, ORANGE_E, "Stays in the hospital: adapters (12,800) + encoder instance-norm scale and shift (4,800)")]
+           (ORANGE_F, ORANGE_E, "Stays in the hospital: adapters (25,600) + encoder instance-norm scale and shift (4,800)")]
     for k, (fc, ec, t) in enumerate(leg):
         xx, yy = 0.35 + (k % 2) * 6.6, 0.12 - (k // 2) * 0.0
         if k == 2:
