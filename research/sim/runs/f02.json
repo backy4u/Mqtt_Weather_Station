@@ -1,0 +1,25 @@
+[
+ [
+  {
+   "name": "s4_ditto_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 150,
+    "method": "ditto",
+    "lam": 0.1
+   }
+  }
+ ],
+ [
+  {
+   "name": "s4_scaffold_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 150,
+    "method": "scaffold"
+   }
+  }
+ ]
+]
