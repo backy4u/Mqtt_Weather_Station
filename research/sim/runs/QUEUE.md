@@ -17,6 +17,7 @@ session (that session lists the previous kernel in --source).
 | 7b | fedglio-f00 | f00.json | s5_proposed_seed0 (GPU0) + s4_fedprox_seed0 (GPU1), 2.75 h budget each, uses the ~4 GPU h left this week (user approved 13 Dec) | launched 13 Dec 16:53 UTC; ran about 18:00-21:41 UTC; COMPLETE, no errors. Paused with state.pt: s5_proposed_seed0 at round 26 (val Dice 0.8375 at round 20), s4_fedprox_seed0 at round 25 (0.8325 at round 20). f01 resumes both with --source backy4u/fedglio-f00 |
 | 8 | fedglio-f01 | f01.json | s5_proposed_seed0 (GPU0) + s4_fedprox_seed0 (GPU1), resume from fedglio-f00 (rounds 26/25), 10 h | launched 21 Dec 20:47 UTC (the 19 Dec scheduled launch did not run: this session's worker was offline 18-21 Dec) |
 | 9 | fedglio-f02 | f02.json | s4_ditto_seed0 (GPU0) + s4_scaffold_seed0 (GPU1), fresh, 10 h | launched 21 Dec 20:47 UTC |
+| 10 | fedglio-f03 | f03.json | GPU0: s5_proposed_seed0 (4.5 h) then s4_ditto_seed0 (3.0 h); GPU1: s4_fedprox_seed0 (4.5 h) then s4_scaffold_seed0 (3.0 h); resumes from f01+f02 | launched 22 Dec 11:2x UTC. f01/f02 finished COMPLETE ~07:00 but their outputs could not be downloaded yet (Kaggle 429 rate limit on the output endpoint 08:46-11:20); budgets capped to fit the ~9.5 h quota left this week. A finished run resumed from state.pt only repeats its test pass |
 | 8+ | final runs | final_queue.json | 24 runs, see 'Final runs' below | written 12 Dec; first session after the 19 Dec quota reset |
 
 **Full metric set (added 29 Nov).** Test passes now record, per region, Dice,

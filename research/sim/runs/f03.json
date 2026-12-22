@@ -1,0 +1,46 @@
+[
+ [
+  {
+   "name": "s5_proposed_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 4.5,
+    "rounds": 150,
+    "method": "proposed",
+    "rank": 16,
+    "tau": 0.5
+   }
+  },
+  {
+   "name": "s4_ditto_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 3.0,
+    "rounds": 150,
+    "method": "ditto",
+    "lam": 0.1
+   }
+  }
+ ],
+ [
+  {
+   "name": "s4_fedprox_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 4.5,
+    "rounds": 150,
+    "method": "fedprox",
+    "mu": 0.001
+   }
+  },
+  {
+   "name": "s4_scaffold_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 3.0,
+    "rounds": 150,
+    "method": "scaffold"
+   }
+  }
+ ]
+]
