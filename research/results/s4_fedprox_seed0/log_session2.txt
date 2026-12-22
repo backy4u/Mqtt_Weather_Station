@@ -1,0 +1,14 @@
+21:07:59 resume from /kaggle/input/notebooks/backy4u/fedglio-f00/s4_fedprox_seed0/state.pt
+21:09:02 resumed at round 25
+21:41:41 round 30 loss 0.234 val macro Dice 0.8569 (0.479 h)
+22:43:25 round 40 loss 0.172 val macro Dice 0.8671 (1.502 h)
+23:45:12 round 50 loss 0.136 val macro Dice 0.8653 (2.532 h)
+00:47:05 round 60 loss 0.140 val macro Dice 0.8705 (3.563 h)
+01:48:53 round 70 loss 0.107 val macro Dice 0.8694 (4.593 h)
+02:50:49 round 80 loss 0.146 val macro Dice 0.8774 (5.625 h)
+03:52:42 round 90 loss 0.113 val macro Dice 0.8709 (6.661 h)
+04:54:40 round 100 loss 0.114 val macro Dice 0.8786 (7.69 h)
+05:56:29 round 110 loss 0.115 val macro Dice 0.8782 (8.719 h)
+06:58:27 round 120 loss 0.117 val macro Dice 0.8778 (9.754 h)
+07:04:03 time budget reached; saving state for the next session
+07:04:03 RESULT {"status": "paused", "round": 121}

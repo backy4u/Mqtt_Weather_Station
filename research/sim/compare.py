@@ -30,7 +30,7 @@ ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().pare
 OUT = ROOT / "comparison"
 REFS = ["s2_local", "s3_fedavg_real", "s1m_centralized_matched"]
 NICE = {"s1_centralized": "Centralized (pooled, 7,500 steps)", "s1m_centralized_matched": "Centralized (pooled, step-matched)", "s2_local": "Local-only", "s3_fedavg_real": "FedAvg",
-        "s3_fedavg_iid": "FedAvg, IID split (reference)", "s4_fedprox": "FedProx", "s4_scaffold": "SCAFFOLD",
+        "s3_fedavg_iid": "FedAvg, IID split (reference)", "s4_fedprox": "FedProx", "s4_scaffold_opt1": "SCAFFOLD",
         "s4_fedbn": "FedBN", "s4_ditto": "Ditto", "s4_fedrep": "FedRep", "s5_proposed": "Proposed"}
 B = 2000
 

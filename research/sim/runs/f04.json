@@ -1,0 +1,36 @@
+[
+ [
+  {
+   "name": "s5_proposed_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 2.0,
+    "rounds": 150,
+    "method": "proposed",
+    "rank": 16,
+    "tau": 0.5
+   }
+  },
+  {
+   "name": "s4_scaffold_opt1_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 150,
+    "method": "scaffold"
+   }
+  }
+ ],
+ [
+  {
+   "name": "s4_ditto_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 150,
+    "method": "ditto",
+    "lam": 0.1
+   }
+  }
+ ]
+]

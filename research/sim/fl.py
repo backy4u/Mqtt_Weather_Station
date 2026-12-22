@@ -22,6 +22,7 @@ DEVIATIONS = [
     "Instance norm uses learnable affine parameters (MONAI default is affine=False, which would leave FedBN nothing local).",
     "Patch sampling: 1/3 of patches centred on tumour (nnU-Net style); Article 1 did not specify.",
     "SCAFFOLD control-variate correction is added to the gradient before the AdamW step (shared optimizer across methods).",
+    "SCAFFOLD uses the paper's Option I control variate (c_i = local gradient at the server model, averaged over scaf_grad_batches minibatches). Option II, (x - y)/(K*lr), assumes plain SGD steps and is invalid with AdamW (it diverged in the first seed-0 run, 22 Dec).",
     "Validation during training: every 10 rounds on up to 5 validation patients per hospital, without TTA.",
     "Normalized surface Dice uses a voxel-surface approximation (boundary voxels and Euclidean distance transforms), not a mesh surface.",
     "Local-only baseline: H15-H17 have no validation patients under the 70/15/15 split, so their local models keep the final weights (no checkpoint selection).",
@@ -35,7 +36,7 @@ def dhash(*a):
 DEFAULT = {"method": "fedavg", "seed": 0, "rounds": 150, "clients_per_round": 8, "local_steps": 50,
            "patch": 128, "batch": 2, "lr": 2e-4, "wd": 1e-5, "split": "real", "mu": 0.01, "lam": 1.0,
            "rank": 8, "tau": 1.0, "sigma": 0.1, "val_every": 10, "val_per_h": 5, "tta": True,
-           "time_budget_h": 11.3, "central_steps": 7500, "test": True}
+           "time_budget_h": 11.3, "central_steps": 7500, "test": True, "scaf_grad_batches": 10}
 
 
 # ---------------------------------------------------------------- params
@@ -194,6 +195,30 @@ class Sim:
         summ = torch.stack(feats).mean(0) if feats else None
         return float(np.mean(losses)), summ
 
+    def grad_at(self, params, cases, nb, seed=0):
+        """Average gradient of the local training loss at `params` over nb minibatches (no optimizer step)."""
+        import torch
+        self.put(self.model, params)
+        loss_fn = DiceBCE()
+        ds = PatchDataset(cases, self.cfg["patch"], nb * self.cfg["batch"], seed=seed)
+        dl = torch.utils.data.DataLoader(ds, batch_size=self.cfg["batch"], num_workers=int(os.environ.get("FEDGLIO_NW", os.cpu_count())))
+        named = dict(self.model.named_parameters())
+        acc = {n: torch.zeros_like(p) for n, p in params.items()}
+        self.model.train(); self.model.zero_grad(set_to_none=True)
+        k = 0
+        for x, y in dl:
+            x, y = x.to(self.dev, non_blocking=True), y.to(self.dev, non_blocking=True)
+            x, y = flip_pair(x, y); x = gpu_augment(x)
+            with torch.autocast("cuda", dtype=torch.float16, enabled=self.dev.type == "cuda"):
+                out = self.model(x)
+            loss = ds_loss(loss_fn, out.float(), regions(y))
+            loss.backward(); k += 1
+            for n in acc:
+                if n in named and named[n].grad is not None:
+                    acc[n] += named[n].grad.detach().float()
+            self.model.zero_grad(set_to_none=True)
+        return {n: v / max(k, 1) for n, v in acc.items()}
+
     def client_model(self, h):
         """Model a hospital would use: global params + its local params."""
         self.put(self.model, self.glob)
@@ -228,7 +253,9 @@ class Sim:
                 ck = self.scaf_ck.setdefault(h, {n: torch.zeros_like(p) for n, p in self.glob.items()})
                 loss, _ = self.train_steps(self.model, cases, cfg["local_steps"], lr, scaf=(self.scaf_c, ck), seed=seed)
                 y = self.get(self.model)
-                newck = {n: ck[n] - self.scaf_c[n] + (self.glob[n] - y[n]) / (cfg["local_steps"] * lr) for n in ck}
+                # Option I (Karimireddy et al. 2020, eq. 4): c_i+ = g_i(x), the local gradient at the server model
+                newck = self.grad_at(self.glob, cases, cfg["scaf_grad_batches"], seed=seed + 3)
+                self.put(self.model, y)
                 updates_c = {n: newck[n] - ck[n] for n in ck}
                 self.scaf_ck[h] = newck
                 summaries.append(updates_c)

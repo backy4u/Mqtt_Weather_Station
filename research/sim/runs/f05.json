@@ -1,0 +1,24 @@
+[
+ [
+  {
+   "name": "s4_fedbn_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 150,
+    "method": "fedbn"
+   }
+  }
+ ],
+ [
+  {
+   "name": "s4_fedrep_seed0",
+   "cfg": {
+    "seed": 0,
+    "time_budget_h": 10.0,
+    "rounds": 150,
+    "method": "fedrep"
+   }
+  }
+ ]
+]

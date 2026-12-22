@@ -1,0 +1,6 @@
+16:34:04 resume from /kaggle/input/notebooks/backy4u/fedglio-f02/s4_ditto_seed0/state.pt
+16:34:18 resumed at round 49
+16:52:15 round 50 loss 0.134 val macro Dice 0.8738 (0.218 h)
+19:10:20 round 60 loss 0.136 val macro Dice 0.8851 (2.52 h)
+19:36:57 time budget reached; saving state for the next session
+19:37:14 RESULT {"status": "paused", "round": 62}
